@@ -339,6 +339,15 @@ body[data-mode="train"] #scene .hint,body[data-mode="sim"] #scene .hint{display:
 @media(max-width:560px){.review-faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#reviewCube{transition:none}}
 
+
+/* 🔧 Fix 3D distortion & clipping (especially for 4x4 - 9x9) */
+#scene{perspective:1100px;perspective-origin:50% 46%;transform-style:flat;overflow:hidden;position:relative;isolation:auto}
+#world{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+#cube{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0 0}
+.cb{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0 0;will-change:auto}
+.f{position:absolute;left:calc(var(--e)/-2);top:calc(var(--e)/-2);width:var(--e);height:var(--e);box-sizing:border-box;transform-style:flat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#scene .hint{z-index:2;background:linear-gradient(transparent,color-mix(in srgb,var(--stage) 92%,transparent) 45%);padding:10px 8px 6px;bottom:0}
+
 </style></head><body><main>
 
 <header class="hero"><div><div class="eyebrow">RUBIK STUDIO</div>
@@ -705,7 +714,8 @@ function turn(m){
 }
 function mk(){
   const scene=$('scene'),ce=$('cube'),cs=csOf(N),M=N-1;
-  E=Math.max(12,Math.min(80,(scene.clientHeight-76)/(N*1.65)));
+  const sw=scene.clientWidth||320,sh=scene.clientHeight||320;
+  E=Math.max(10,Math.min(80,Math.min(sw-48,sh-72)/(N*1.45)));
   ce.style.setProperty('--e',E+'px');ce.innerHTML='';
   const S=allS(N),col=new Map(S.map((s,i)=>[key(s.p,s.n),startSt[i]]));cubies=[];
   const frag=document.createDocumentFragment();
