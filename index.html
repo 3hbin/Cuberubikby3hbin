@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Giải Rubik 2x2 và 3x3</title>
-<meta name="claude:search" content="Web giải Rubik 2x2 và 3x3 miễn phí: tô màu các mặt cube của bạn, bấm Giải để nhận từng nước xoay kèm hình 3D chuyển động. Có tiếng Việt, kéo để xoay góc nhìn, tự chạy hoặc bấm từng bước.">
+<html lang="vi"><head><meta charset="utf-8"><title>Rubik Studio • Giải, học và mô phỏng 3D</title>
+<meta name="description" content="Web giải và học Rubik nhiều kích thước: tô màu các mặt cube của bạn, bấm Giải để nhận từng nước xoay kèm hình 3D chuyển động. Có tiếng Việt, kéo để xoay góc nhìn, tự chạy hoặc bấm từng bước.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+
 <style>
 :root{--bg:#eef1f5;--fg:#161a22;--card:#fff;--mut:#5d6675;--acc:#2f5bea;--on:#fff;--line:#d5dae3;--stage:#dfe4ec;--bad:#c4264a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--fg:#eef1f6;--card:#1c212b;--mut:#9aa4b5;--acc:#7b9bff;--on:#10131a;--line:#2d3442;--stage:#191d26;--bad:#ff7d98}}
@@ -130,24 +130,364 @@ figcaption{font-size:12px;color:var(--mut);margin-top:3px}svg.dg{width:100%;heig
  main:has(#res[hidden]){grid-template-columns:minmax(0,560px);justify-content:center}
  #scene{height:440px}.pc{display:inline}
 }
+:root{--bg:#f2f4f9;--fg:#192239;--card:#fff;--mut:#59657a;--acc:#5059ce;--on:#fff;--line:#d9deea;--stage:#e9edf8;--bad:#b42346}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121724;--fg:#eef1fa;--card:#1d2435;--mut:#a8b4cb;--acc:#a1a5ff;--on:#161a30;--line:#323c51;--stage:#202a40;--bad:#ff87a2}}
+:root[data-theme="dark"]{--bg:#121724;--fg:#eef1fa;--card:#1d2435;--mut:#a8b4cb;--acc:#a1a5ff;--on:#161a30;--line:#323c51;--stage:#202a40;--bad:#ff87a2}
+[hidden]{display:none!important}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;animation:none}
+main{max-width:760px;padding:16px 16px 36px;animation:none}
+h1{color:inherit;background:none;letter-spacing:-.035em;font-size:clamp(27px,5vw,43px);line-height:1.18}
+h2{font-size:18px;letter-spacing:-.02em;margin:20px 0 10px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;overflow:hidden;padding:clamp(18px,4vw,32px);border-radius:22px;background:radial-gradient(ellipse at 85% 12%,#555ca2 0,transparent 45%),linear-gradient(125deg,#17223f,#30386b);color:#fff;min-height:142px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero>div{position:relative;z-index:1}
+.hero .sub{color:#d8def6;margin:8px 0 0;max-width:420px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:#c2c9ff;margin-bottom:8px}
+#heroArt{width:clamp(95px,24vw,190px);flex:none}
+.cube-art,.shape-art{width:100%;height:auto;display:block}
+.nav-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;background:var(--card);border:1px solid var(--line);border-radius:15px;gap:4px;margin:14px 0}
+button{border-radius:11px;box-shadow:none!important}
+button.p,button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.nav-tabs button{border:0;padding:10px 5px;background:transparent}
+.nav-tabs button.on{background:var(--acc);color:var(--on)}
+.size-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 18px}
+.size-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 4px 9px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.size-tile .tile-art{width:min(100%,63px);height:52px;display:flex;align-items:center}
+.size-tile .tile-art svg{max-height:52px}
+.size-tile.on{background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--fg);border:2px solid var(--acc);padding:7px 3px 8px}
+.note{line-height:1.6}.sub,.note{font-size:14px}
+#solveBox,#learn,#simBox{min-width:0}
+#net{max-width:510px;gap:20px 8px}
+.fc{padding:2px;gap:1.5px}.fc i{border-radius:2px}
+.fc .sticker{display:block;width:100%;min-width:0;aspect-ratio:1;padding:0;border:0;border-radius:2px}
+.fc .sticker.bad{outline:2px solid var(--bad);outline-offset:-2px}
+.fc .sticker:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;z-index:1}
+#pal{gap:clamp(6px,2vw,10px);margin:10px 0 20px}
+.sw{width:clamp(32px,9vw,42px);height:clamp(32px,9vw,42px)}
+.sw.on{box-shadow:0 0 0 3px var(--acc)!important;transform:none}
+.inline-help,.notation{margin:9px 0 12px;font-size:14px}
+summary{cursor:pointer}
+.inline-help summary,.notation summary{color:var(--mut);font-weight:600}
+.input-row{display:flex;gap:8px;margin:5px 0 10px}.input-row input{min-width:0;flex:1}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px}
+label{font-size:14px;font-weight:600;color:var(--mut)}
+#scene,#shapeCanvas{background-color:var(--stage);background-image:linear-gradient(color-mix(in srgb,var(--mut) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mut) 10%,transparent) 1px,transparent 1px);background-size:24px 24px;box-shadow:none;animation:none;border:1px solid var(--line)}
+#scene{height:320px}
+#scene .hint{bottom:8px}
+.f{border-width:clamp(1px,calc(var(--e)*.045),3px);border-radius:clamp(2px,calc(var(--e)*.10),9px)}
+.cb.hl .f{border-color:var(--acc)}
+#card{box-shadow:none;background:var(--card);border:1px solid var(--line);min-height:0}
+#mv{color:var(--acc);font-size:clamp(20px,4vw,28px)}
+.chip{font-size:13px;padding:4px 9px;line-height:1.4}
+.chip.cur{background:var(--acc);color:var(--on)}
+#seekPanel{margin:10px 0 14px}#seekBar{display:block;width:100%;padding:0;accent-color:var(--acc)}
+.full,#simType,#simCubeControls select,#simShapeControls select,#simDir{width:100%}
+#simBox label{display:block;margin:10px 0 4px}
+#simBox .row{margin-top:8px}
+#simGo{margin-top:10px}
+#simRead{margin-top:12px}
+#shapeCanvas{display:block;width:100%;height:340px;touch-action:none;border-radius:16px;cursor:grab}
+body[data-mode="sim"] #res>:not(#scene):not(#interactionBar){display:none!important}
+body[data-mode="sim"] #scene{margin-top:0}
+.lesson-visual{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lesson-art{width:min(100%,190px);margin:10px auto;text-align:center}
+.lesson-visual .lesson-art{width:calc(33% - 8px);margin:8px 0}
+.lesson-art svg{max-height:165px}
+.lb{line-height:1.65}.lb ol{padding-left:23px}.lb li{margin:6px 0}
+.lb a{color:var(--acc)}
+.alg{background:var(--bg);border-radius:10px;padding:7px 10px}
+.alg code,.notation code{overflow-wrap:anywhere;white-space:normal}
+.alg span{font-size:13px;color:var(--mut)}
+.notation code{display:block;padding:8px 0;font-size:13px}
+details.ls{border:1px solid var(--line);border-radius:13px}
+details.ls summary{line-height:1.5}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(min-width:900px){
+  main{max-width:1240px;padding:24px 28px 42px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}
+  main>.hero,main>.nav-tabs{grid-column:1/-1}
+  main>.nav-tabs{max-width:none;margin:14px 0 0}
+  #solveBox,#learn,#simBox{grid-column:1;grid-row:3}
+  #res{grid-column:2;grid-row:3;position:sticky;top:12px}
+  details.more{grid-column:1/-1;grid-row:4}
+  main:has(#res[hidden]){grid-template-columns:minmax(0,850px);justify-content:center}
+  main:has(#res[hidden]) #solveBox,main:has(#res[hidden]) #learn,main:has(#res[hidden]) #simBox{grid-column:1}
+  #scene{height:445px}
+  #shapeCanvas{height:420px}
+}
+@media(max-width:380px){.size-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:14px}.hero .sub{font-size:12px}}
+.nav-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#trainBox{min-width:0}
+#trainSize,[id^="skinStyle"],#skinPalette{width:100%}
+#trainBox label{display:block;margin:8px 0 4px}
+.train-tabs,.gesture-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+.train-tabs button,.gesture-tabs button{padding:9px 5px;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--fg)}
+.train-tabs button.on,.gesture-tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.train-pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;line-height:1.55}
+.train-pane .row{margin:8px 0}
+.train-pane input[type="range"]{width:100%;padding:0;accent-color:var(--acc)}
+.train-pane .check{display:flex;align-items:center;gap:8px;margin:12px 0}
+.check input{accent-color:var(--acc);width:18px;height:18px}
+.meter{height:12px;background:var(--stage);border-radius:20px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--acc);border-radius:inherit;transition:width .12s}
+.meter.ghost span{background:#399c79}
+.quiz-options{display:grid;gap:7px;margin:10px 0}
+.quiz-options button{text-align:left}
+.answer-good{border:2px solid #27966a!important}.answer-bad{border:2px solid var(--bad)!important}
+#statsArea svg{width:100%;max-height:160px}
+#statsArea ol{padding-left:24px;font-size:14px}
+#interactionBar{padding:0 2px}
+.gesture-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0}
+#trackText{margin:5px 0}
+#quickMoves label,#quickMoves select{display:block;width:100%;margin:5px 0}
+.quick-faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0}
+.quick-faces button{padding:8px 3px}
+.shape-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.shape-swatches button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 3px}
+.shape-swatch-dot{display:inline-block;width:18px;height:18px;border:1px solid #637087;border-radius:5px}
+#shapeSolutionMoves{display:block;overflow-wrap:anywhere;line-height:1.7}
+body[data-mode="sim"] #res>:not(#scene):not(#interactionBar),
+body[data-mode="train"] #res>:not(#scene):not(#interactionBar){display:none!important}
+body[data-mode="train"] #scene{margin-top:0}
+body[data-mode="train"] #scene .hint,body[data-mode="sim"] #scene .hint{display:none}
+#scene[data-gesture="turn"] .f{cursor:crosshair}
+.cb.tracked .f{border-color:#ffd12a!important;box-shadow:inset 0 0 0 2px #ffd12a}
+.f.found-sticker{border-color:#32d779!important}
+.f.wrong-sticker{border-color:#ff567b!important}
+:root[data-rubik-skin="matte"] .f{border-radius:2px;box-shadow:none}
+:root[data-rubik-skin="outline"] .f{border:3px solid #101521;border-radius:0}
+:root[data-rubik-skin="gloss"] .f{box-shadow:inset 0 1px 2px #ffffff38}
+@media(min-width:900px){
+  #trainBox{grid-column:1;grid-row:3}
+  main:has(#res[hidden]) #trainBox{grid-column:1}
+}
+@media(max-width:380px){.nav-tabs button{font-size:12px;padding:9px 2px}.gesture-tabs button{font-size:12px}}
+
+#faceEditor{max-width:620px;margin:0 auto 18px;padding:clamp(8px,2vw,16px);background:var(--card);border:1px solid var(--line);border-radius:16px;scroll-margin-top:8px}
+.face-size-label{margin-right:8px}
+#faceSize{padding:6px 10px}
+.face-tabs,.face-palette,.face-tools{display:grid;gap:6px}
+.face-tabs{grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0 14px}
+.face-tabs button,.face-palette button,.face-tools button{min-width:0;padding:8px 4px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.face-tabs button.on,.face-palette button.on,.face-tools button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--fg);box-shadow:inset 0 0 0 1px var(--acc)!important}
+.face-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px}
+.face-tabs small{font-size:11px;color:var(--mut)}
+.face-tabs button.has-error{border-color:var(--bad)}
+.face-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px}
+#faceCount{font-size:13px;color:var(--mut)}
+.face-sticky{position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+.face-palette{grid-template-columns:repeat(6,minmax(0,1fr))}
+.face-palette button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px}
+.face-palette i,.face-totals i{display:block;width:22px;height:22px;border:1px solid #718097;border-radius:50%;flex:none}
+.face-tools{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));margin:8px 0}
+.face-sticky .face-tools{margin:6px 0 0}
+.face-tools button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.face-viewport{overflow-x:auto;overscroll-behavior-x:contain;margin:4px 0}
+.face-grid{display:grid;grid-template-columns:repeat(var(--face-n),minmax(0,1fr));gap:3px;padding:4px;background:#172033;border-radius:9px;touch-action:none;user-select:none;-webkit-user-select:none}
+.face-grid button{display:block;width:100%;min-width:0;aspect-ratio:1;padding:0;margin:0;border:0;border-radius:4px;cursor:crosshair}
+.face-grid button.empty{background:var(--stage)!important}
+.face-grid button.bad{outline:3px solid var(--bad);outline-offset:-3px}
+.face-viewport.zoomed .face-grid{min-width:calc(var(--face-n)*50px)}
+.face-viewport.pan-mode .face-grid{touch-action:pan-x pan-y;cursor:grab}
+.face-viewport.pan-mode .face-grid button{cursor:grab}
+.face-check{display:flex;align-items:center;gap:7px;margin:10px 0}
+.face-check input{accent-color:var(--acc);width:18px;height:18px}
+.face-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.face-totals>div{display:flex;align-items:center;gap:6px;font-size:13px}
+.face-totals i{width:16px;height:16px}
+.face-totals .over-count{color:var(--bad)}
+#facePhotoPanel{border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0}
+#facePhotoCanvas{display:block;width:100%;max-width:420px;height:auto;margin:auto;border-radius:8px;touch-action:none;cursor:move}
+#facePhotoSize{display:block;width:100%;accent-color:var(--acc);padding:0}
+#faceHelp{margin:7px 0}
+@media(max-width:560px){
+  .face-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .face-palette{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .face-palette button{flex-direction:row;font-size:12px}
+  .face-palette i{width:17px;height:17px}
+  .face-grid{gap:2px;padding:3px}
+  .face-grid button{border-radius:3px}
+}
+
+#reviewToggle{margin:0 0 6px}
+#reviewBox{max-width:620px;margin:12px auto 18px;padding:clamp(10px,2vw,16px);background:var(--card);border:1px solid var(--line);border-radius:16px;scroll-margin-top:8px}
+.review-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.review-heading h2{margin:0}
+#reviewStage{--review-side:clamp(120px,40vw,230px);height:clamp(260px,50vw,390px);position:relative;overflow:hidden;perspective:1000px;touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:14px;background-color:var(--stage);background-image:linear-gradient(color-mix(in srgb,var(--mut) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mut) 12%,transparent) 1px,transparent 1px);background-size:22px 22px}
+#reviewStage.dragging{cursor:grabbing}
+#reviewCube{position:absolute;left:50%;top:50%;width:var(--review-side);height:var(--review-side);margin-left:calc(var(--review-side) * -.5);margin-top:calc(var(--review-side) * -.5);transform-style:preserve-3d;transform-origin:50% 50%;transition:transform .24s ease}
+#reviewStage.dragging #reviewCube{transition:none}
+.review-side{position:absolute;inset:0;background:#172033;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box;border:2px solid #172033}
+.review-side.selected{border-color:#f5b700}
+.review-tiles{display:grid;grid-template-columns:repeat(var(--review-n),minmax(0,1fr));grid-template-rows:repeat(var(--review-n),minmax(0,1fr));gap:2px;width:100%;height:100%}
+.review-tile{display:block;min-width:0;min-height:0;border-radius:3px;background:var(--stage)}
+.review-tile.empty{background:#9ca8b9}
+.review-tile.suspect{box-shadow:inset 0 0 0 3px #ff365d}
+.review-tile.over-color{box-shadow:inset 0 0 0 2px #f5b700}
+.review-plane-label{position:absolute;top:3px;left:50%;transform:translateX(-50%);padding:2px 6px;border-radius:8px;background:#172033d9;color:#fff;font-size:11px;font-weight:700;line-height:1.3;pointer-events:none}
+.review-controls{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+#reviewZoom{flex:1;min-width:85px;padding:0;accent-color:var(--acc)}
+.review-faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.review-faces button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:8px 3px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.review-faces button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card)}
+.review-faces small{font-size:11px;color:var(--mut)}
+.review-faces button.review-warning{border-color:var(--bad)}
+.review-faces button.review-candidate{border-color:#d49b14}
+#reviewStatus{font-weight:600;margin:12px 0 4px}
+#reviewStatus.review-alert,#reviewIssues{color:var(--bad)}
+#reviewIssues{padding-left:22px;font-size:14px}
+#reviewBox .face-check{margin:12px 0}
+@media(max-width:560px){.review-faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#reviewCube{transition:none}}
+
 </style></head><body><main>
-<h1>Giải Rubik 2x2 và 3x3</h1>
-<p class="sub">Tô màu cube của bạn, bấm Giải, rồi làm theo từng nước xoay có hình 3D.</p>
-<div class="tabs"><button id="mSolve" class="on">Giải cube</button><button id="mLearn">Học Rubik</button></div>
+
+<header class="hero"><div><div class="eyebrow">RUBIK STUDIO</div>
+<h1>Học và giải Rubik 3D</h1>
+<p class="sub">Chọn khối, thử xoay và theo dõi từng bước trên mô hình 3D.</p></div>
+<div id="heroArt" aria-hidden="true"></div></header>
+<nav class="tabs nav-tabs" aria-label="Chức năng"><button id="mSolve" class="on">Giải Rubik</button><button id="mSim">Xoay 3D</button><button id="mLearn">Học Rubik</button><button id="mTrain">Luyện tập</button></nav>
 <div id="solveBox">
-<div class="tabs"><button id="t2" class="on">Rubik 2x2</button><button id="t3">Rubik 3x3</button></div>
+<h2>Chọn kích thước</h2><div class="size-grid" id="solveSizes"><button id="t2" data-size="2" class="size-tile"><span class="tile-art"></span><strong>2×2</strong></button><button id="t3" data-size="3" class="size-tile"><span class="tile-art"></span><strong>3×3</strong></button><button id="t4" data-size="4" class="size-tile"><span class="tile-art"></span><strong>4×4</strong></button><button id="t5" data-size="5" class="size-tile"><span class="tile-art"></span><strong>5×5</strong></button><button id="t6" data-size="6" class="size-tile"><span class="tile-art"></span><strong>6×6</strong></button><button id="t7" data-size="7" class="size-tile"><span class="tile-art"></span><strong>7×7</strong></button><button id="t8" data-size="8" class="size-tile"><span class="tile-art"></span><strong>8×8</strong></button><button id="t9" data-size="9" class="size-tile"><span class="tile-art"></span><strong>9×9</strong></button></div>
 <h2>1. Tô màu từng mặt</h2>
+<button id="reviewToggle" type="button" aria-controls="reviewBox" aria-expanded="false">Xem màu 3D</button>
 <p class="note">Cầm cube với một mặt hướng về bạn (Trước) và một mặt hướng lên (Trên). Chọn màu rồi chạm từng ô, nhìn thẳng vào mặt đó. Mặt Trái, Trước, Phải, Sau: mặt Trên nằm phía trên. Mặt Trên: mặt Sau nằm phía trên. Mặt Dưới: mặt Trước nằm phía trên.</p>
 <div id="pal"></div><div id="net"></div>
+<section id="faceEditor" hidden aria-label="Nhập màu từng mặt">
+<label for="faceSize" class="face-size-label">Đổi kích thước</label>
+<select id="faceSize"><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option><option value="5">5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option></select>
+<p class="note">Chọn từng mặt để xem ô lớn. Chọn màu rồi chạm hoặc kéo qua các ô cùng màu.</p>
+<div id="faceTabs" class="face-tabs" aria-label="Chọn mặt"></div>
+<div class="face-editor-head"><strong id="faceTitle"></strong><span id="faceCount" role="status"></span></div>
+<div class="face-sticky">
+<div id="facePalette" class="face-palette" aria-label="Chọn màu"></div>
+<div class="face-tools" aria-label="Cách tô">
+<button data-face-tool="brush" class="on">Cọ kéo</button><button data-face-tool="fill">Đổ vùng</button>
+<button data-face-tool="erase">Xóa ô</button><button data-face-tool="pan" hidden>Di chuyển</button>
+</div></div>
+<div id="faceViewport" class="face-viewport"><div id="faceGrid" class="face-grid" aria-label="Các ô trên mặt"></div></div>
+<p id="faceHelp" class="note" role="status"></p>
+<div class="face-tools"><button id="faceZoom">Phóng to</button><button id="faceUndo" disabled>Hoàn tác</button>
+<button id="faceFill">Tô ô trống</button></div>
+<div class="face-tools"><button id="facePhoto" class="p">Chọn ảnh mặt này</button>
+<button id="faceCamera">Chụp mặt này</button></div>
+<input id="facePhotoInput" type="file" accept="image/*" hidden>
+<input id="faceCameraInput" type="file" accept="image/*" capture="environment" hidden>
+<div id="facePhotoPanel" hidden>
+<p class="note">Đặt mặt Rubik thẳng vào khung. Kéo khung và chỉnh kích thước để viền trùng mép mặt.</p>
+<canvas id="facePhotoCanvas" width="420" height="320"></canvas>
+<label for="facePhotoSize">Kích thước khung</label><input id="facePhotoSize" type="range" min="25" max="100" value="70">
+<div class="row"><button id="facePhotoApply" class="p">Đọc màu</button><button id="facePhotoCancel">Hủy ảnh</button></div>
+</div>
+<div class="face-tools"><button id="faceLastColor">Điền màu cuối</button><button id="faceNext">Mặt tiếp</button></div>
+<label class="face-check"><input id="faceAutoNext" type="checkbox" checked> Tự sang mặt tiếp khi tô xong</label>
+<details class="inline-help"><summary>Xem số ô theo màu</summary><div id="faceTotals" class="face-totals"></div></details>
+</section>
+<section id="reviewBox" hidden aria-label="Kiểm tra màu 3D">
+<div class="review-heading"><h2>Xem màu 3D</h2><button id="reviewClose" type="button">Đóng</button></div>
+<p class="note">Kéo để xoay khối. Chọn tên mặt để nhìn thẳng và sửa màu.</p>
+<div id="reviewStage" tabindex="0" role="group" aria-label="Khối 3D có thể xoay bằng chuột, cảm ứng hoặc phím mũi tên">
+<div id="reviewCube"></div></div>
+<div class="review-controls"><button id="reviewHome" type="button">Góc 3D</button>
+<label for="reviewZoom">Phóng to</label><input id="reviewZoom" type="range" min="70" max="140" value="100"></div>
+<div id="reviewFaces" class="review-faces" aria-label="Xem từng mặt"></div>
+<button id="reviewEdit" type="button" class="full">Sửa mặt đang chọn</button>
+<p id="reviewStatus" role="status"></p><ul id="reviewIssues"></ul>
+<p class="note">Viền đỏ đánh dấu chỗ có mâu thuẫn. Viền vàng chỉ màu đang bị tô dư, có thể nằm trên nhiều mặt.</p>
+<details class="inline-help"><summary>Số ô theo màu</summary><div id="reviewCounts" class="face-totals"></div></details>
+<label class="face-check"><input id="reviewAuto" type="checkbox" checked> Tự mở khi tô đủ sáu mặt</label>
+<p class="note">Trang kiểm tra số màu và một số lỗi ở góc, cạnh. Hãy đối chiếu hướng cầm với khối thật. Bấm Giải để kiểm tra trạng thái đầy đủ.</p>
+</section>
 <button id="cam" class="p" style="width:100%;margin-bottom:8px">Quét màu bằng camera</button>
 <div class="row"><button id="demo">Tạo cube xáo thử</button><button id="clr">Xoá hết</button></div>
 
 <p id="scrambleText" class="note" hidden></p>
-<button id="go" class="p">Giải!</button><p id="err"></p>
+<details class="inline-help"><summary>Nhập chuỗi nước xoay</summary>
+<p class="note">Nhập chuỗi từ trạng thái đã giải, ví dụ R U R′ U′ hoặc 2R U 2R′.</p>
+<label for="algInput">Chuỗi nước xoay</label><div class="input-row"><input id="algInput" placeholder="R U R′ U′"><button id="algApply">Áp dụng</button></div></details>
+<button id="go" class="p">Giải!</button><p id="err" role="status" aria-live="polite"></p>
 </div>
+
+
+<section id="trainBox" hidden>
+<h2>Luyện tập 3D</h2>
+<p class="note">Chọn một hoạt động rồi thực hành trên khối 3D.</p>
+<label for="trainSize">Kích thước khối</label>
+<select id="trainSize"><option value="2" >2×2</option><option value="3" selected>3×3</option><option value="4" >4×4</option><option value="5" >5×5</option><option value="6" >6×6</option><option value="7" >7×7</option><option value="8" >8×8</option><option value="9" >9×9</option></select>
+<div class="train-tabs" aria-label="Hoạt động">
+<button data-train="free" class="on">Tự luyện</button><button data-train="race">Đua thành tích</button>
+<button data-train="record">Ghi và phát lại</button><button data-train="find">Tìm ô sai</button>
+<button data-train="guide">Tập theo nước</button><button data-train="quiz">Câu hỏi</button>
+<button data-train="stats">Tiến độ</button><button data-train="skin">Tùy chỉnh 3D</button></div>
+<div class="train-pane" data-pane="free"><p>Xoay trực tiếp trên ô màu bằng cách kéo. Chọn góc nhìn để xoay cả mô hình.</p>
+<div class="row"><button id="freeShuffle" class="p">Xáo khối</button><button id="freeReset">Khối đã giải</button></div>
+<button id="hintBtn" class="p">Gợi ý nước tiếp theo</button><button id="hintDo" hidden>Thực hiện gợi ý</button>
+<p id="hintText" role="status"></p></div>
+<div class="train-pane" data-pane="race" hidden><p>Đua với thành tích tốt nhất đã lưu cho kích thước này. Mỗi lượt có một chuỗi xáo mới.</p>
+<div class="row"><button id="raceStart" class="p">Bắt đầu</button><button id="raceStop" disabled>Dừng</button><button id="raceNew">Xáo mới</button></div>
+<p id="raceText" role="status"></p><div class="meter"><span id="raceYou"></span></div>
+<p id="raceGhostText" class="note"></p><div class="meter ghost"><span id="raceGhost"></span></div>
+<details class="notation"><summary>Xem chuỗi xáo</summary><code id="raceSequence"></code></details></div>
+<div class="train-pane" data-pane="record" hidden><p>Ghi các nước bạn xoay trên khối rồi phát lại từng nước.</p>
+<div class="row"><button id="recStart" class="p">Bắt đầu ghi</button><button id="recStop" disabled>Dừng ghi</button></div>
+<div class="row"><button id="recPlay" disabled>Phát lại</button><button id="recPause" disabled>Tạm dừng</button><button id="recStep" disabled>Nước tiếp</button></div>
+<label for="recSeek">Vị trí phát lại</label><input id="recSeek" type="range" min="0" max="0" value="0" disabled>
+<p id="recText" role="status"></p></div>
+<div class="train-pane" data-pane="find" hidden><p>Hai ô màu trên khối đã được đổi chỗ. Chạm vào một ô bị đổi để trả lời.</p>
+<button id="findStart" class="p">Tạo câu mới</button><p id="findText" role="status"></p></div>
+<div class="train-pane" data-pane="guide" hidden><p>Thực hiện từng nước theo yêu cầu. Nước sai sẽ được báo để bạn thử lại.</p>
+<button id="guideStart" class="p">Bắt đầu bài tập</button><p id="guideText" role="status"></p></div>
+<div class="train-pane" data-pane="quiz" hidden><div id="quizArea"></div></div>
+<div class="train-pane" data-pane="stats" hidden><div id="statsArea"></div></div>
+<div class="train-pane" data-pane="skin" hidden>
+<label for="skinStyle">Bề mặt khối</label><select id="skinStyle"><option value="gloss">Bóng</option><option value="matte">Mờ</option><option value="outline">Viền rõ</option></select>
+<label for="skinPalette">Bảng màu</label><select id="skinPalette"><option value="classic">Cổ điển</option><option value="pastel">Pastel</option><option value="bright">Tương phản</option></select>
+<label class="check"><input type="checkbox" id="soundOn"> Bật âm thanh khi xoay</label>
+<button id="skinReset">Khôi phục mặc định</button><p class="note">Tùy chọn được lưu trên trình duyệt này.</p></div>
+</section>
+<section id="simBox" hidden>
+<h2>Chọn mô hình</h2>
+<label for="simType">Loại Rubik</label><select id="simType">
+<optgroup label="Khối lập phương"><option value="c2">Rubik 2×2</option><option value="c3">Rubik 3×3</option><option value="c4">Rubik 4×4</option><option value="c5">Rubik 5×5</option><option value="c6">Rubik 6×6</option><option value="c7">Rubik 7×7</option><option value="c8">Rubik 8×8</option><option value="c9">Rubik 9×9</option></optgroup>
+<optgroup label="Hình khác"><option value="pyr">Pyraminx</option><option value="mega">Megaminx</option><option value="skew">Skewb</option></optgroup></select>
+<p class="note">Kéo mô hình để đổi góc nhìn. Chọn mặt và lớp bên dưới để xoay.</p>
+<div id="simCubeControls"><label for="simFace">Mặt xoay</label>
+<select id="simFace"><option value="U">Trên (U)</option><option value="R">Phải (R)</option><option value="F">Trước (F)</option><option value="D">Dưới (D)</option><option value="L">Trái (L)</option><option value="B">Sau (B)</option></select>
+<label for="simDepth">Lớp xoay</label><select id="simDepth"></select></div>
+<div id="simShapeControls" hidden><label for="simShapeFace">Mặt hoặc đỉnh</label><select id="simShapeFace"></select></div>
+<details id="shapeNotation" class="inline-help" hidden><summary>Nhập chuỗi xáo cho hình này</summary>
+<p class="note">Dùng ký hiệu trên mô hình. Ví dụ U R′ L cho Pyraminx hoặc 1 2′ 3 cho Megaminx.</p>
+<label for="shapeInput">Chuỗi nước xoay</label><div class="input-row"><input id="shapeInput" placeholder="U R′ L"><button id="shapeApply">Áp dụng</button></div>
+<p id="shapeError" role="status"></p></details>
+<details id="shapeEditor" class="inline-help" hidden><summary>Nhập màu và tìm lời giải</summary>
+<p class="note">Dùng cho Pyraminx và Skewb. Mở mẫu màu để đối chiếu mặt đích và hướng cầm của khối thật.</p>
+<button id="shapeEditStart" class="p">Bắt đầu nhập màu</button>
+<div id="shapeEditControls" hidden>
+<p class="note">Chọn một màu rồi chạm từng ô tương ứng. Kéo mô hình để xem các mặt khuất.</p>
+<button id="shapeReference" aria-pressed="false">Xem mẫu màu</button>
+<div id="shapeSwatches" class="shape-swatches"></div>
+<p id="shapeEditProgress" class="note" role="status"></p>
+<div class="row"><button id="shapeEditClear">Tô lại</button><button id="shapeEditExample">Nạp mẫu xáo</button><button id="shapeEditCancel">Hủy</button></div>
+<button id="shapeEditSolve" class="p full">Tìm lời giải</button>
+</div>
+<p id="shapeEditError" role="status"></p>
+<div id="shapeSolutionPanel" hidden>
+<p id="shapeSolutionText" class="note"></p><code id="shapeSolutionMoves"></code>
+<div class="row"><button id="shapeNext" class="p">Nước tiếp</button><button id="shapeAuto">Tự chạy</button></div>
+</div></details>
+<label for="simDir">Hướng xoay</label><select id="simDir"><option value="1">Thuận chiều kim đồng hồ</option><option value="-1">Ngược chiều kim đồng hồ</option><option value="2">Nửa vòng (khối lập phương)</option></select>
+<button id="simGo" class="p full">Xoay</button>
+<div class="row"><button id="simUndo">Lùi một nước</button><button id="simShuffle">Xáo thử</button></div>
+<div class="row"><button id="simSolve">Xoay về trạng thái đầu</button><button id="simReset">Đặt lại</button></div>
+<p id="simRead" class="note" aria-live="polite"></p>
+<button id="simSend" class="full">Chuyển khối sang phần giải</button>
+<canvas id="shapeCanvas" hidden aria-label="Mô hình Rubik 3D"></canvas>
+</section>
 <section id="learn" hidden>
 <p class="note">Học từ đầu đến cuối theo phương pháp từng lớp, dễ nhất cho người mới. Chạm vào từng bước để mở, bấm “Xem 3D” để thấy công thức chạy trên cube.</p>
-<div class="tabs"><button id="lv2">Học 2x2</button><button id="lv3" class="on">Học 3x3</button></div>
+<h2>Chọn bài học</h2><div class="size-grid" id="learnSizes"><button id="lv2" data-learn-size="2" class="size-tile"><span class="tile-art"></span><strong>2×2</strong></button><button id="lv3" data-learn-size="3" class="size-tile"><span class="tile-art"></span><strong>3×3</strong></button><button id="lv4" data-learn-size="4" class="size-tile"><span class="tile-art"></span><strong>4×4</strong></button><button id="lv5" data-learn-size="5" class="size-tile"><span class="tile-art"></span><strong>5×5</strong></button><button id="lv6" data-learn-size="6" class="size-tile"><span class="tile-art"></span><strong>6×6</strong></button><button id="lv7" data-learn-size="7" class="size-tile"><span class="tile-art"></span><strong>7×7</strong></button><button id="lv8" data-learn-size="8" class="size-tile"><span class="tile-art"></span><strong>8×8</strong></button><button id="lv9" data-learn-size="9" class="size-tile"><span class="tile-art"></span><strong>9×9</strong></button>
+<button class="size-tile" data-learn-shape="pyr"><span class="tile-art"></span><strong>Pyraminx</strong></button>
+<button class="size-tile" data-learn-shape="mega"><span class="tile-art"></span><strong>Megaminx</strong></button>
+<button class="size-tile" data-learn-shape="skew"><span class="tile-art"></span><strong>Skewb</strong></button></div>
 <div id="lessons"></div>
 </section>
 <section id="res" hidden>
@@ -155,9 +495,11 @@ figcaption{font-size:12px;color:var(--mut);margin-top:3px}svg.dg{width:100%;heig
 <div id="scene"><div id="world"><div id="cube"></div></div><div class="hint">Kéo để xoay góc nhìn<span class="pc"> · cuộn chuột để phóng to · phím ← → để chạy từng nước · phím cách để tự chạy</span></div></div>
 <div id="card"><div id="mv"></div><p id="ds"></p><p id="stepGuide" class="step-guide"></p></div>
 <div class="chips" id="chips"></div>
+<div id="seekPanel" hidden><label for="seekBar">Vị trí trong lời giải</label>
+<input id="seekBar" type="range" min="0" max="0" value="0"></div>
 <div class="bar"><button id="bk">Lùi</button><button id="nx" class="p">Nước tiếp</button><button id="pl">Tự chạy</button></div>
 <div class="row" style="margin-top:8px"><button id="rs">Về đầu</button><button id="vw">Góc nhìn mặc định</button></div>
-<div class="row" style="margin-top:8px"><button id="vc">Đọc to: tắt</button><select id="spd" aria-label="Tốc độ xoay"><option value="1.7">Xoay chậm</option><option value="1" selected>Xoay vừa</option><option value="0.5">Xoay nhanh</option></select></div>
+<div class="row" style="margin-top:8px"><button id="vc">Đọc to: tắt</button><select id="spd" aria-label="Tốc độ xoay"><option value="1.7">Xoay chậm</option><option value="1" selected>Xoay vừa</option><option value="0.5">Xoay nhanh</option><option value="0.2">Xoay rất nhanh</option></select></div>
 <button id="shr" style="width:100%;margin-top:8px">Chép link chia sẻ cube này</button>
 <p class="note" style="margin-top:12px">R phải, L trái, U trên, D dưới, F trước, B sau. Dấu ′ là xoay ngược chiều kim đồng hồ, số 2 là xoay 180°. Giữ nguyên tư thế cầm cube suốt quá trình giải.</p>
 </section>
@@ -183,7 +525,7 @@ Mã nguồn: <a href="https://github.com/3hbin/Cuberubikby3hbin" target="_blank"
 <script>const CL={W:'#f4f4f4',Y:'#ffe21a',R:'#ff69b4',O:'#ff8a1f',G:'#4ed02a',B:'#2f95e8'},NM={W:'Trắng',Y:'Vàng',R:'Hồng',O:'Cam',G:'Xanh lá',B:'Xanh dương'};
 const FACES='URFDLB',FN={U:'Trên',L:'Trái',F:'Trước',R:'Phải',B:'Sau',D:'Dưới'},POS={U:[1,2],L:[2,1],F:[2,2],R:[2,3],B:[2,4],D:[3,2]},SOLVED={U:'W',R:'R',F:'G',D:'Y',L:'O',B:'B'};
 const FM={R:['x',1,1],L:['x',-1,-1],U:['y',1,-1],D:['y',-1,1],F:['z',1,1],B:['z',-1,-1]},AI={x:0,y:1,z:2},FW={R:'PHẢI',L:'TRÁI',U:'TRÊN',D:'DƯỚI',F:'TRƯỚC',B:'SAU'};
-const csOf=n=>n==2?[-1,1]:[-2,0,2],key=(p,n)=>p.join()+'|'+n.join();
+const csOf=n=>Array.from({length:n},(_,i)=>2*i-n+1),key=(p,n)=>p.join()+'|'+n.join();
 function stk(n,f,r,c){const cs=csOf(n),M=cs[n-1],q=n-1;return{U:{n:[0,-1,0],p:[cs[c],-M,cs[r]]},F:{n:[0,0,1],p:[cs[c],cs[r],M]},R:{n:[1,0,0],p:[M,cs[r],cs[q-c]]},B:{n:[0,0,-1],p:[cs[q-c],cs[r],-M]},L:{n:[-1,0,0],p:[-M,cs[r],cs[c]]},D:{n:[0,1,0],p:[cs[c],M,cs[q-r]]}}[f];}
 const SC={};function allS(n){return SC[n]||(SC[n]=[...FACES].flatMap(f=>{const o=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)o.push(stk(n,f,r,c));return o}))}
 const rot1=(a,v)=>a=='x'?[v[0],-v[2],v[1]]:a=='y'?[-v[2],v[1],v[0]]:[-v[1],v[0],v[2]];
@@ -203,7 +545,6 @@ function solve2(st){const S=allS(2),cor=new Map();const ci=new Map();S.forEach((
  const A=bfs(st),B=bfs(goal);let best=null;
  for(const[k,pa]of A)if(B.has(k)){const pb=B.get(k).map(m=>({f:m.f,n:m.n==2?2:-m.n})).reverse(),t=pa.concat(pb);if(!best||t.length<best.length)best=t}
  return best;}
-const parse=s=>s.trim()?s.trim().split(/\s+/).map(t=>({f:t[0],n:t[1]=='2'?2:t[1]=="'"?-1:1})):[];
 let BAD=[];function hl(a){document.querySelectorAll('#net i').forEach((e,i)=>e.classList.toggle('bad',a.includes(i)))}let cubeInit=false;
 async function solve3(st){const mp={};for(let i=0;i<6;i++)mp[st[i*9+4]]=FACES[i];if(Object.keys(mp).length!=6)throw 0;
  if(!cubeInit){setMsg('Đang chuẩn bị bộ giải 3x3, chờ vài giây…');await sleep(60);Cube.initSolver();cubeInit=true}
@@ -211,7 +552,7 @@ async function solve3(st){const mp={};for(let i=0;i<6;i++)mp[st[i*9+4]]=FACES[i]
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // ---------- UI ----------
 let N=2,g={},cur='W',cubies=[],MVS=[],idx=0,busy=false,auto=false,E=80,startSt=[];let timerStarted=0,timerElapsed=0,timerTick=null;const $=id=>document.getElementById(id);
-const lab=m=>m.f+(m.n==2?'2':m.n<0?'′':'');
+const lab=m=>(m.rot||((m.w?((m.w===2?'':m.w)+m.f+'w'):((m.l||1)>1?m.l:'')+m.f)))+(m.n===2?'2':m.n<0?'′':'');
 function setMsg(t,bad){const e=$('err');e.textContent=t;e.className=bad?'bad':''}
 function setN(n){N=n;g={};for(const f of FACES)g[f]=Array.from({length:n},()=>Array(n).fill(''));if(n==3)for(const f of FACES)g[f][1][1]=SOLVED[f];
  $('t2').classList.toggle('on',n==2);$('t3').classList.toggle('on',n==3);$('res').hidden=true;auto=false;setMsg('');net()}
@@ -223,7 +564,7 @@ function scramble(){let st=[...FACES].flatMap(f=>Array(N*N).fill(SOLVED[f]));con
 async function go(){const n=N,st=[];for(const f of FACES)for(let r=0;r<n;r++)for(let c=0;c<n;c++)st.push(g[f][r][c]);
  if(st.includes('')){setMsg('Còn ô chưa tô màu. Cần tô đủ '+6*n*n+' ô.',1);return}
  for(const k of'WYROGB'){const m=st.filter(x=>x==k).length;if(m!=n*n){setMsg(`Màu ${NM[k]} cần đúng ${n*n} ô, đang có ${m}.`,1);return}}
- hl([]);$('go').disabled=true;setMsg('Đang tính lời giải…');await sleep(30);let mv=null,why='';try{mv=n==2?solve2(st):await solve3(st)}catch(e){if(typeof e=='string'){why=e+' Các ô viền đỏ là góc bị lỗi.';hl(BAD)}}
+ hl([]);$('go').disabled=true;setMsg('Đang tính lời giải…');await sleep(30);let mv=null,why='';try{mv=n==2?solve2(st):await solve3(st)}catch(e){why=typeof e==='string'?e:(e.message||'Hãy kiểm tra lại màu.');if(BAD.length){why+=' Các ô viền đỏ là góc bị lỗi.';hl(BAD)}}
  $('go').disabled=false;if(!mv){setMsg(why||'Cube này không giải được. Có ô bị tô sai màu hoặc nhầm vị trí. Kiểm tra lại từng mặt nhé.',1);return}
  setMsg(mv.length?'':'Cube này đã giải xong sẵn rồi!');startSt=st;MVS=mv;idx=0;lastSaid=-1;$('resT').textContent='2. Làm theo từng nước';$('res').hidden=false;mk();ui();$('res').scrollIntoView({behavior:'smooth'})}
 // ---------- 3D ----------
@@ -243,7 +584,7 @@ function desc(m){return`Xoay mặt ${FW[m.f]} `+(m.n==2?'180° (nửa vòng, hư
 function ui(){const L=MVS.length;$('chips').innerHTML=MVS.map((m,i)=>`<span class="chip ${i<idx?'done':i==idx?'cur':''}">${lab(m)}</span>`).join('');
  if(idx<L){$('mv').textContent=`Nước ${idx+1}/${L}: ${lab(MVS[idx])}`;$('ds').textContent=desc(MVS[idx]);$('stepGuide').textContent='Hướng dẫn: giữ nguyên hướng cầm cube, nhìn vào mặt '+FW[MVS[idx].f]+'. Xoay đúng một lần theo mô tả phía trên rồi bấm “Nước tiếp”.'}else{$('mv').textContent=L?'Xong rồi!':'Không cần xoay gì';$('ds').textContent=L?'Cube đã được giải. Mỗi mặt chỉ còn một màu.':'';$('stepGuide').textContent=L?'Hoàn thành! Bạn có thể bấm “Về đầu” để xem lại các bước.':''}
  voiceStep(L);hlStep();$('bk').disabled=busy||idx==0;$('nx').disabled=busy||auto||idx>=L;$('rs').disabled=busy;$('pl').textContent=auto?'Dừng':'Tự chạy';$('pl').disabled=busy&&!auto}
-async function step(d){if(busy||(d>0&&idx>=MVS.length)||(d<0&&idx<=0))return;busy=true;ui();const m=d>0?MVS[idx]:MVS[idx-1];await turn({f:m.f,n:d>0?m.n:m.n==2?2:-m.n});idx+=d;busy=false;ui()}
+async function step(d){if(busy||(d>0&&idx>=MVS.length)||(d<0&&idx<=0))return;busy=true;ui();const m=d>0?MVS[idx]:MVS[idx-1];await turn({...m,n:d>0?m.n:m.n==2?2:-m.n});idx+=d;busy=false;ui()}
 function rst(){if(busy)return;auto=false;idx=0;lastSaid=-1;mk();ui()}
 async function play(){if(auto){auto=false;ui();return}if(idx>=MVS.length)rst();auto=true;ui();while(auto&&idx<MVS.length){await step(1);await sleep(350)}auto=false;ui()}
 // ---------- Tính năng bổ sung ----------
@@ -321,5 +662,2137 @@ async function camOpen(){cs=0;scan={};fb=false;$('vw2').hidden=false;$('gal').hi
  try{cstream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('vd');v.hidden=false;v.srcObject=cstream;await v.play();$('cap').onclick=()=>shot(v,v.videoWidth,v.videoHeight)}
  catch(e){fb=true;$('vw2').hidden=true;$('gal').hidden=false;$('cap').onclick=()=>$('fi').click()}cmUI()}
 function camInit(){$('cam').onclick=camOpen;$('cx').onclick=camClose;const pk=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=await createImageBitmap(f);shot(b,b.width,b.height)};$('fi').onchange=pk;$('fg').onchange=pk;$('gal').onclick=()=>$('fg').click()}
+// Replacements for the original outer-face-only move engine.
+function perm(n,f,k,l=1,w=1){
+  const id=[n,f,k,l,w].join(':');if(PC[id])return PC[id];
+  const S=allS(n),ix=new Map(S.map((s,i)=>[key(s.p,s.n),i]));
+  const [a,sg,sd]=FM[f],ai=AI[a],cs=csOf(n),t=((k*sg)%4+4)%4;
+  return PC[id]=S.map((s,i)=>{
+    const depth=(cs[n-1]-s.p[ai]*sd)/2+1;
+    if(depth<l||depth>=l+w)return i;
+    let p=s.p,q=s.n;for(let j=0;j<t;j++){p=rot1(a,p);q=rot1(a,q)}
+    return ix.get(key(p,q));
+  });
+}
+function applyMv(n,st,m){return applyP(st,perm(n,m.f,kOf(m.n),m.l||1,m.w||1))}
+function parse(s){
+  if(!s.trim())return [];
+  return s.trim().split(/\s+/).map(t=>{
+    t=t.replace(/′/g,"'");
+    const rotation=t.match(/^([xyz])(2|')?$/);
+    if(rotation)return {f:{x:'R',y:'U',z:'F'}[rotation[1]],rot:rotation[1],w:99,n:rotation[2]==='2'?2:rotation[2]==="'"?-1:1};
+    const m=t.match(/^(\d+)?([URFDLB])(w)?(2|')?$/);
+    if(!m)throw Error('Ký hiệu không hợp lệ: '+t);
+    return {f:m[2],n:m[4]==='2'?2:m[4]==="'"?-1:1,...(m[3]?{w:+m[1]||2}:m[1]?{l:+m[1]}:{})};
+  });
+}
+function selected(m,p,n){
+  const [a,sg,sd]=FM[m.f],d=(n-1-p[AI[a]]*sd)/2+1;
+  return d>=(m.l||1)&&d<(m.l||1)+(m.w||1);
+}
+function turn(m){
+  return new Promise(res=>{
+    const [a,sg]=FM[m.f],grp=cubies.filter(c=>selected(m,c.p,N));
+    const tot=m.n*sg*Math.PI/2,dur=(Math.abs(m.n)===2?650:450)*SP,t0=performance.now();
+    const fr=t=>{
+      const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,R=rm(a,tot*e);
+      grp.forEach(c=>draw(c,R));
+      if(k<1)requestAnimationFrame(fr);
+      else{const R=rm(a,tot);grp.forEach(c=>{c.M=rd(mul(R,c.M));c.p=rd(ap(R,c.p));draw(c,null)});
+        if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('rubik-turn-sound'));res()}
+    };requestAnimationFrame(fr);
+  });
+}
+function mk(){
+  const scene=$('scene'),ce=$('cube'),cs=csOf(N),M=N-1;
+  E=Math.max(12,Math.min(80,(scene.clientHeight-76)/(N*1.65)));
+  ce.style.setProperty('--e',E+'px');ce.innerHTML='';
+  const S=allS(N),col=new Map(S.map((s,i)=>[key(s.p,s.n),startSt[i]]));cubies=[];
+  const frag=document.createDocumentFragment();
+  for(const x of cs)for(const y of cs)for(const z of cs){
+    if(Math.max(Math.abs(x),Math.abs(y),Math.abs(z))!==M)continue;
+    const el=document.createElement('div');el.className='cb';
+    for(const [k,v] of NK){
+      const d=document.createElement('div');d.className='f';d.style.transform=tf(k,E/2);
+      const c=col.get(key([x,y,z],v));if(c)d.style.background=CL[c];el.appendChild(d);
+    }
+    frag.appendChild(el);const c={el,M:[[1,0,0],[0,1,0],[0,0,1]],p:[x,y,z]};draw(c,null);cubies.push(c);
+  }
+  ce.appendChild(frag);
+}
+function hlStep(){
+  const m=(!busy&&idx<MVS.length)?MVS[idx]:null;
+  cubies.forEach(c=>c.el.classList.toggle('hl',!!m&&selected(m,c.p,N)));
+}
+
+// Reduction by three-cycles of centers and wings. Coordinates match the 3D view.
+const BigCube = (() => {
+  const C3 = [[8,9,20],[6,18,38],[0,36,47],[2,45,11],[29,26,15],[27,44,24],[33,53,42],[35,17,51]];
+  const E3 = [[5,10],[7,19],[3,37],[1,46],[32,16],[28,25],[30,43],[34,52],[23,12],[21,41],[50,39],[48,14]];
+  const inverse = s => [...s].reverse().map(m => ({...m,n:m.n===2?2:-m.n}));
+  const comm = (a,b) => [...a,...b,...inverse(a),...inverse(b)];
+  const parity = p => {let q=0; for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(p[i]>p[j])q^=1;return q};
+  const index3 = (i,n) => {
+    const f=Math.floor(i/9), r=Math.floor(i%9/3), c=i%3;
+    const cv=x=>x===0?0:x===2?n-1:(n-1)/2;
+    return f*n*n+cv(r)*n+cv(c);
+  };
+  function checkVirtual(s, edges=true) {
+    const cs=C3.map(a=>a.map(i=>s[i])), cp=[], twists=[];
+    for(const c of cs){
+      let found=-1,tw=0;
+      for(let j=0;j<8;j++)for(let k=0;k<3;k++)if(c.every((v,i)=>v==='URFDLB'[C3[j][(i+k)%3]/9|0])){found=j;tw=k}
+      if(found<0||cp.includes(found))throw Error('Màu các góc không khớp. Hãy kiểm tra hai hoặc ba ô trên mỗi góc.');
+      cp.push(found);twists.push(tw);
+    }
+    if(twists.reduce((a,b)=>a+b,0)%3)throw Error('Có góc bị xoắn sai. Hãy kiểm tra lại màu ở các góc.');
+    if(!edges)return cp;
+    const ep=[],flips=[];
+    for(const e of E3){
+      const c=e.map(i=>s[i]);let found=-1,flip=0;
+      for(let j=0;j<12;j++){
+        const h=E3[j].map(i=>'URFDLB'[i/9|0]);
+        if(c[0]===h[0]&&c[1]===h[1]){found=j;flip=0}
+        if(c[0]===h[1]&&c[1]===h[0]){found=j;flip=1}
+      }
+      if(found<0||ep.includes(found))throw Error('Màu cạnh giữa không khớp. Hãy kiểm tra lại các cạnh.');
+      ep.push(found);flips.push(flip);
+    }
+    if(flips.reduce((a,b)=>a+b,0)%2||parity(cp)!==parity(ep))
+      throw Error('Cạnh giữa hoặc góc có trạng thái không hợp lệ. Hãy kiểm tra màu và hướng cầm.');
+    return cp;
+  }
+  function virtual(st,n,goal,realEdges) {
+    const colorToFace=Object.fromEntries([...FACES].map(f=>[goal[f],f]));
+    return Array.from({length:54},(_,i)=>{
+      const r=Math.floor(i%9/3),c=i%3;
+      if(r===1&&c===1||(!realEdges&&(r===1||c===1)))return FACES[i/9|0];
+      return colorToFace[st[index3(i,n)]]||'?';
+    });
+  }
+  function chooseGoal(st,n) {
+    let candidates=[];
+    if(n%2) {
+      const m=n>>1;const goal=Object.fromEntries([...FACES].map((f,i)=>[f,st[i*n*n+m*n+m]]));
+      if(new Set(Object.values(goal)).size!==6)throw Error('Sáu ô tâm cố định cần có sáu màu khác nhau.');
+      checkVirtual(virtual(st,n,goal,true),true);return goal;
+    }
+    const colors=[...'WYROGB'];
+    function visit(a,left){
+      if(left.length){for(const c of left)visit([...a,c],left.filter(x=>x!==c));return}
+      const goal=Object.fromEntries([...FACES].map((f,i)=>[f,a[i]]));
+      try{checkVirtual(virtual(st,n,goal,false),false)}catch(e){return}
+      let score=0;for(let i=0;i<st.length;i++){
+        const r=Math.floor(i%(n*n)/n),c=i%n;
+        if(r>0&&r<n-1&&c>0&&c<n-1&&st[i]===goal[FACES[i/(n*n)|0]])score++;
+      }
+      if(!candidates.length||score>candidates[0].score)candidates=[{goal,score}];
+    }
+    visit([],colors);
+    if(!candidates.length)throw Error('Không nhận ra cách phối màu của các góc. Kiểm tra lại sáu mặt.');
+    return candidates[0].goal;
+  }
+  function geometry(n) {
+    const S=allS(n), pieces=[], byPos=new Map(), stickerPiece=[];
+    S.forEach((s,i)=>{
+      const k=s.p.join();let j=byPos.get(k);
+      if(j===undefined){j=pieces.length;byPos.set(k,j);pieces.push({p:s.p,st:[]})}
+      pieces[j].st.push(i);stickerPiece[i]=j;
+    });
+    const gens=[];
+    for(const f of FACES)for(let l=1;l<=Math.floor(n/2);l++){
+      const m={f,l,n:1},p=perm(n,f,1,l);
+      const pp=pieces.map(q=>stickerPiece[p[q.st[0]]]);
+      gens.push({m,p:pp});
+      const mi={f,l,n:-1},pi=perm(n,f,3,l);
+      gens.push({m:mi,p:pieces.map(q=>stickerPiece[pi[q.st[0]]])});
+    }
+    const seen=new Set(),orbits=[];
+    for(let i=0;i<pieces.length;i++)if(!seen.has(i)){
+      const q=[i];seen.add(i);
+      for(let k=0;k<q.length;k++)for(const g of gens){
+        const j=g.p[q[k]];if(!seen.has(j)){seen.add(j);q.push(j)}
+      }
+      orbits.push(q);
+    }
+    return {S,pieces,byPos,stickerPiece,gens,orbits};
+  }
+  const cache={};
+  function getGeo(n){return cache[n]||(cache[n]=geometry(n))}
+  function raw(n,a,v,t) {
+    const f=[['L','R'],['U','D'],['B','F']][a][v>0?1:0];
+    return {f,l:(n-1-Math.abs(v))/2+1,n:t*FM[f][1]};
+  }
+  function seed(n,type,a,b) {
+    const M=n-1;
+    let mm, pairs=(...vs)=>vs.map(([x,v,t=1])=>raw(n,x,v,t));
+    let c=(x,y)=>comm(pairs(x),pairs(y));
+    if(type==='wing')return comm(c([0,-M],[1,-M]),c([0,-a],[2,-M]));
+    if(type==='diag')return comm(c([0,-M],[1,-a]),c([0,-a],[1,a]));
+    if(type==='ca'||type==='cb')return comm(c([0,-M],[1,-a]),c([0,-a],[1,type==='ca'?-b:b]));
+    if(type==='ax'){
+      const t=pairs([0,a],[2,-a],[0,M,-1],[0,-a],[0,-M]);
+      return comm(c([1,-a],[2,M]),[...t,...c([0,-M],[1,-a]),...inverse(t)]);
+    }
+    throw Error('Nhóm mảnh chưa được hỗ trợ.');
+  }
+  function orbitType(p,n) {
+    const [m,a,b]=p.map(Math.abs).sort((x,y)=>y-x);
+    if(m!==n-1)return null;
+    if(a===m&&b!==m&&b!==0)return {type:'wing',a:b};
+    if(a!==m&&a>0&&a===b)return {type:'diag',a};
+    if(a!==m&&a>0&&b===0)return {type:'ax',a};
+    if(a!==m&&a>b&&b>0)return {type:'chiral',a,b};
+    return null;
+  }
+  function apply(n,st,seq){for(const m of seq)st=applyMv(n,st,m);return st}
+  function tripleKey(a,b,c) {
+    if(a<b&&a<c)return a+','+b+','+c;
+    if(b<c)return b+','+c+','+a;
+    return c+','+a+','+b;
+  }
+  function cycleTable(n,geo,orbit,seq) {
+    const id=new Map(orbit.map((p,i)=>[p,i])), Np=orbit.length;
+    // Find the three positions moved in this orbit, including their direction.
+    let sample=geo.S.map((_,i)=>i);
+    // A source-to-destination permutation is needed here.
+    for(const m of seq){const p=perm(n,m.f,kOf(m.n),m.l||1);sample=sample.map(i=>p[i])}
+    const pm=orbit.map(p=>id.get(geo.stickerPiece[sample[geo.pieces[p].st[0]]]));
+    const a=pm.findIndex((v,i)=>v!==i),b=pm[a],c=pm[b];
+    if(a<0||c===a||pm[c]!==a||pm.filter((v,i)=>v!==i).length!==3)
+      throw Error('Không tạo được chu kỳ ba mảnh.');
+    const gens=geo.gens.map(g=>({m:g.m,p:orbit.map(i=>id.get(g.p[i]))}));
+    const key=tripleKey(a,b,c),table=new Map([[key,{t:[a,b,c],parent:null,g:null}]]);
+    const queue=[key];
+    for(let j=0;j<queue.length;j++){
+      const k=queue[j],node=table.get(k);
+      for(let h=0;h<gens.length;h++){
+        const t=node.t.map(i=>gens[h].p[i]),kk=tripleKey(...t);
+        if(!table.has(kk)){table.set(kk,{t,parent:k,g:h});queue.push(kk)}
+      }
+    }
+    function get(x,y,z){
+      let node=table.get(tripleKey(x,y,z)),path=[];
+      if(!node)throw Error('Không tìm được phép đổi ba mảnh cho vị trí này.');
+      while(node.parent!==null){path.push(gens[node.g].m);node=table.get(node.parent)}
+      path.reverse();return [...inverse(path),...seq,...path];
+    }
+    return get;
+  }
+  function wingTargets(geo,orbit,st,goalSt) {
+    // A wing with nonzero offset has a unique orientation at each position.
+    const rots=[[[1,0,0],[0,1,0],[0,0,1]]],seen=new Set([rots[0].flat().join()]);
+    const basis=v=>v;
+    for(let i=0;i<rots.length;i++)for(const a of ['x','y','z']){
+      const mat=rots[i][0].map((_,j)=>rot1(a,rots[i].map(r=>r[j])));
+      const R=[0,1,2].map(r=>[0,1,2].map(c=>mat[c][r])),k=R.flat().join();
+      if(!seen.has(k)){seen.add(k);rots.push(R)}
+    }
+    const lookup=new Map(),by=new Map(orbit.map(p=>[geo.pieces[p].p.join(),p]));
+    for(let ti=0;ti<orbit.length;ti++){
+      const p=geo.pieces[orbit[ti]];
+      for(const R of rots){
+        const dest=by.get(ap(R,p.p).join());if(dest===undefined)continue;
+        const d=geo.pieces[dest],colors=new Map();
+        for(const i of p.st){const v=ap(R,geo.S[i].n).join();const j=d.st.find(j=>geo.S[j].n.join()===v);colors.set(j,goalSt[i])}
+        const k=dest+'|'+d.st.map(i=>colors.get(i)).join('');
+        if(lookup.has(k)&&lookup.get(k)!==ti)throw Error('Màu cạnh bị trùng.');
+        lookup.set(k,ti);
+      }
+    }
+    const p=orbit.map(i=>lookup.get(i+'|'+geo.pieces[i].st.map(j=>st[j]).join('')));
+    if(p.some(x=>x===undefined)||new Set(p).size!==p.length)
+      throw Error('Có mảnh cạnh sai hoặc trùng màu. Hãy kiểm tra lại các mặt.');
+    return p;
+  }
+  function centerTargets(geo,orbit,st,goalSt) {
+    const p=Array(orbit.length).fill(-1),used=new Set();
+    for(let i=0;i<orbit.length;i++){
+      const s=geo.pieces[orbit[i]].st[0];
+      if(st[s]===goalSt[s]){p[i]=i;used.add(i)}
+    }
+    for(let i=0;i<orbit.length;i++)if(p[i]<0){
+      const color=st[geo.pieces[orbit[i]].st[0]];
+      const j=orbit.findIndex((v,k)=>!used.has(k)&&goalSt[geo.pieces[v].st[0]]===color);
+      if(j<0)throw Error('Số màu ở một nhóm tâm không đúng. Hãy kiểm tra lại màu.');
+      p[i]=j;used.add(j);
+    }
+    if(parity(p)){
+      let pair=null;
+      for(let i=0;i<orbit.length&&!pair;i++)for(let j=i+1;j<orbit.length;j++)
+        if(st[geo.pieces[orbit[i]].st[0]]===st[geo.pieces[orbit[j]].st[0]]){pair=[i,j];break}
+      if(!pair)throw Error('Không cân bằng được nhóm tâm.');
+      const [i,j]=pair;[p[i],p[j]]=[p[j],p[i]];
+    }
+    return p;
+  }
+  function solveOrbit(n,geo,orbit,seq,p,st,goalSt,moves) {
+    if(parity(p))throw Error('Nhóm cạnh có chẵn lẻ không phù hợp. Hãy kiểm tra màu.');
+    if(p.every((v,i)=>v===i))return st;
+    const get=cycleTable(n,geo,orbit,seq);
+    for(let count=0;count<100;count++){
+      const x=p.findIndex((v,i)=>v!==i);if(x<0)return st;
+      const y=p[x];let z=p[y];
+      if(z===x)z=p.findIndex((v,i)=>i!==x&&i!==y&&v!==i);
+      if(z<0||z===x||z===y)throw Error('Không thể hoàn thành nhóm mảnh.');
+      const alg=get(x,y,z);st=apply(n,st,alg);moves.push(...alg);
+      const old=p.slice();p[y]=old[x];p[z]=old[y];p[x]=old[z];
+    }
+    throw Error('Đã vượt giới hạn xử lý nhóm mảnh.');
+  }
+  function simplify(seq) {
+    const out=[];
+    for(const m of seq){
+      const last=out[out.length-1];
+      if(last&&last.f===m.f&&(last.l||1)===(m.l||1)){
+        const q=kOf(last.n+m.n);out.pop();
+        if(q)out.push({...m,n:q===3?-1:q});
+      }else out.push({...m});
+    }
+    return out;
+  }
+  async function solve(initial,n,progress=()=>{}) {
+    const goal=chooseGoal(initial,n),goalSt=[...FACES].flatMap(f=>Array(n*n).fill(goal[f]));
+    const geo=getGeo(n),moves=[];let st=initial.slice();
+    const list=geo.orbits.map(o=>({o,info:orbitType(geo.pieces[o[0]].p,n)})).filter(x=>x.info);
+    const wings=list.filter(x=>x.info.type==='wing');
+    // Inner quarter turns toggle the parity of exactly one wing orbit.
+    for(const {o,info} of wings){
+      if(parity(wingTargets(geo,o,st,goalSt))){
+        const m=raw(n,0,info.a,1);st=applyMv(n,st,m);moves.push(m);
+      }
+    }
+    const centers=list.filter(x=>x.info.type!=='wing').sort((a,b)=>
+      (a.info.type==='ax'?0:a.info.type==='diag'?1:2)-(b.info.type==='ax'?0:b.info.type==='diag'?1:2));
+    let ci=0;
+    for(const {o,info} of centers){
+      progress('Ghép tâm '+(++ci)+'/'+centers.length+'…');await sleep(0);
+      let type=info.type;
+      if(type==='chiral'){
+        // Each of the two mirror orbits is reached by one of these seeds.
+        const aa=seed(n,'ca',info.a,info.b),test=applySeedSupport(n,geo,o,aa);
+        type=test===3?'ca':'cb';
+      }
+      const alg=seed(n,type,info.a,info.b);
+      const p=centerTargets(geo,o,st,goalSt);
+      st=solveOrbit(n,geo,o,alg,p,st,goalSt,moves);
+    }
+    progress('Giải góc và cạnh giữa…');await sleep(0);
+    const real=n%2===1,v=virtual(st,n,goal,real),cp=checkVirtual(v,real);
+    if(!real&&parity(cp)){
+      const [a,b]=E3[0], [c,d]=E3[1];[v[a],v[c]]=[v[c],v[a]];[v[b],v[d]]=[v[d],v[b]];
+    }
+    checkVirtual(v,true);
+    if(!cubeInit){Cube.initSolver();cubeInit=true}
+    const mid=parse(Cube.fromString(v.join('')).solve());
+    st=apply(n,st,mid);moves.push(...mid);
+    let wi=0;
+    for(const {o,info} of wings){
+      progress('Ghép cạnh '+(++wi)+'/'+wings.length+'…');await sleep(0);
+      const p=wingTargets(geo,o,st,goalSt),alg=seed(n,'wing',info.a);
+      st=solveOrbit(n,geo,o,alg,p,st,goalSt,moves);
+    }
+    if(st.some((v,i)=>v!==goalSt[i]))throw Error('Chưa xác minh được lời giải. Hãy kiểm tra lại màu của cube.');
+    const out=simplify(moves);
+    if(apply(n,initial.slice(),out).some((v,i)=>v!==goalSt[i]))throw Error('Lời giải chưa qua bước kiểm tra.');
+    return out;
+  }
+  function applySeedSupport(n,geo,orbit,seq) {
+    let p=geo.S.map((_,i)=>i);
+    for(const m of seq){const q=perm(n,m.f,kOf(m.n),m.l||1);p=p.map(i=>q[i])}
+    return orbit.filter(i=>geo.stickerPiece[p[geo.pieces[i].st[0]]]!==i).length;
+  }
+  return {solve,checkVirtual,geometry,getGeo,seed,apply,simplify,inverse};
+})();
+
+// Navigation, size selection, lessons and hands-on practice.
+const RubikWorkspace=(() => {
+  let mode='solve',learnKind=3,simKind='c3',simMoves=[],simState=[],simRunning=false,solving=false;
+  let shapeSolution=[],shapeIndex=0;
+  const sizeDrafts=new Map();
+  const solved=n=>[...FACES].flatMap(f=>Array(n*n).fill(SOLVED[f]));
+  const reverse=m=>({...m,n:m.n===2?2:-m.n});
+  const lock=()=>busy||simRunning||solving||auto;
+  net=function(){
+    const h=$('net');h.style.setProperty('--n',N);
+    h.innerHTML=[...FACES].map(f=>'<div class="fc" data-l="'+FN[f]+'" style="grid-row:'+POS[f][0]+';grid-column:'+POS[f][1]+'">'+
+      g[f].map((row,r)=>row.map((c,i)=>'<button type="button" class="sticker" data-f="'+f+'" data-r="'+r+'" data-c="'+i+
+        '" aria-label="Mặt '+FN[f]+', hàng '+(r+1)+', ô '+(i+1)+', '+(c?NM[c]:'chưa tô')+
+        '" style="background:'+(c?CL[c]:'var(--stage)')+'"></button>').join('')).join('')+'</div>').join('');
+    window.dispatchEvent(new CustomEvent('rubik-net-render'));
+  };
+  hl=function(a){
+    document.querySelectorAll('#net [data-f]').forEach((e,i)=>e.classList.toggle('bad',a.includes(i)));
+    window.dispatchEvent(new CustomEvent('rubik-highlight',{detail:a.slice()}));
+  };
+  const originalSolve3=solve3;
+  solve3=async function(st){
+    const mp={};for(let i=0;i<6;i++)mp[st[i*9+4]]=FACES[i];
+    if(Object.keys(mp).length!==6)throw Error('Sáu ô tâm cần có sáu màu khác nhau.');
+    BigCube.checkVirtual(st.map(c=>mp[c]||'?'),true);
+    return await originalSolve3(st);
+  };
+  function cubeArt(n,focus='all'){
+    const faces=[
+      {f:'U',a:[120,24],b:[210,68],d:[30,68],color:'W'},
+      {f:'F',a:[30,68],b:[120,112],d:[30,158],color:'G'},
+      {f:'R',a:[120,112],b:[210,68],d:[120,202],color:'R'}
+    ];
+    let h='<svg class="cube-art" viewBox="0 0 240 220" role="img" aria-label="Minh họa Rubik '+n+'×'+n+'">';
+    h+='<ellipse cx="120" cy="205" rx="86" ry="10" fill="#172033" opacity=".10"/>';
+    for(const face of faces){
+      const pt=(r,c)=>[face.a[0]+(face.b[0]-face.a[0])*c/n+(face.d[0]-face.a[0])*r/n,
+        face.a[1]+(face.b[1]-face.a[1])*c/n+(face.d[1]-face.a[1])*r/n];
+      for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+        const inner=r>0&&c>0&&r<n-1&&c<n-1,edge=(r===0||r===n-1)!==(c===0||c===n-1);
+        const mid=Math.floor((n-1)/2),bar1=inner&&c===mid,bar2=inner&&c>=mid&&c<mid+(n>=7?3:2);
+        const hot=focus==='all'||(focus==='center'&&inner)||(focus==='bar1'&&bar1)||
+          (focus==='bar2'&&bar2)||(focus==='edge'&&edge)||(focus==='corner'&&!inner&&!edge);
+        const pts=[pt(r,c),pt(r,c+1),pt(r+1,c+1),pt(r+1,c)].map(p=>p.join(',')).join(' ');
+        h+='<polygon points="'+pts+'" fill="'+(hot?CL[face.color]:'#aab4c4')+'" stroke="#172033" stroke-width="'+(n>6?1.1:1.8)+'" stroke-linejoin="round"/>';
+      }
+    }
+    return h+'</svg>';
+  }
+  function sizeArt(){
+    document.querySelectorAll('.size-tile').forEach(b=>{
+      const n=+(b.dataset.size||b.dataset.learnSize);
+      b.querySelector('.tile-art').innerHTML=n?cubeArt(n):ShapeLab.picture(b.dataset.learnShape);
+    });
+    $('heroArt').innerHTML=cubeArt(5);
+  }
+  function activeSizes(){
+    document.querySelectorAll('[data-size]').forEach(b=>{b.classList.toggle('on',+b.dataset.size===solverN);b.setAttribute('aria-pressed',String(+b.dataset.size===solverN))});
+    document.querySelectorAll('[data-learn-size],[data-learn-shape]').forEach(b=>{
+      const on=b.dataset.learnSize?+b.dataset.learnSize===learnKind:b.dataset.learnShape===learnKind;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+    });
+  }
+  setN=function(n){
+    if(lock())return;
+    N=n;solverN=n;g={};
+    for(const f of FACES)g[f]=Array.from({length:n},()=>Array(n).fill(''));
+    if(n%2)for(const f of FACES)g[f][n>>1][n>>1]=SOLVED[f];
+    $('res').hidden=true;auto=false;$('scrambleText').hidden=true;setMsg('');net();activeSizes();
+  };
+  function selectSize(n){
+    if(lock()||n===solverN)return;
+    if(mode==='solve')sizeDrafts.set(solverN,Object.fromEntries([...FACES].map(f=>[f,g[f].map(row=>row.slice())])));
+    setN(n);
+    if(sizeDrafts.has(n)){
+      const saved=sizeDrafts.get(n);g=Object.fromEntries([...FACES].map(f=>[f,saved[f].map(row=>row.slice())]));
+      net();hl([]);
+    }
+  }
+  function fillGrid(st,n){
+    let i=0;for(const f of FACES)for(let r=0;r<n;r++)for(let c=0;c<n;c++)g[f][r][c]=st[i++];
+    net();hl([]);
+  }
+  function showMode(m){
+    if(lock()||m===mode)return;
+    if(mode==='solve')solverN=N;
+    mode=m;document.body.dataset.mode=m;auto=false;$('res').hidden=true;
+    $('solveBox').hidden=m!=='solve';$('learn').hidden=m!=='learn';$('simBox').hidden=m!=='sim';$('trainBox').hidden=m!=='train';
+    for(const [id,k] of [['mSolve','solve'],['mSim','sim'],['mLearn','learn'],['mTrain','train']]){
+      $(id).classList.toggle('on',m===k);$(id).setAttribute('aria-pressed',String(m===k));
+    }
+    if(m==='solve'){N=solverN;net();activeSizes()}
+    if(m==='learn')renderLessons();
+    if(m==='sim')simSelect();
+    if(m==='train'){$('simType').value='c'+$('trainSize').value;simSelect()}
+    window.dispatchEvent(new CustomEvent('rubik-mode',{detail:m}));
+  }
+  desc=function(m){
+    if(m.rot)return 'Xoay cả khối theo trục '+m.rot+' '+(m.n===2?'180°':m.n<0?'90° ngược chiều':'90° thuận chiều')+'.';
+    const face=FW[m.f].toLowerCase(),part=m.w?'nhóm '+m.w+' lớp từ mặt '+face:
+      (m.l||1)>1?'riêng lớp thứ '+m.l+' tính từ mặt '+face:'mặt '+face;
+    return 'Xoay '+part+' '+(m.n===2?'180° (nửa vòng).':
+      '90° '+(m.n<0?'ngược':'thuận')+' chiều kim đồng hồ khi nhìn thẳng vào mặt '+face+'.');
+  };
+  voiceStep=function(L){
+    if(!VOICE||busy)return;
+    if(idx<L&&lastSaid!==idx){lastSaid=idx;say('Nước '+(idx+1)+'. '+desc(MVS[idx]))}
+    else if(idx>=L&&L&&lastSaid!==idx){lastSaid=idx;say('Đã hoàn thành.')}
+  };
+  ui=function(){
+    if(mode==='sim'){simStatus();return}
+    const L=MVS.length,lo=Math.max(0,Math.min(idx-8,L-20)),hi=Math.min(L,lo+20);
+    $('chips').innerHTML=(lo?'<span class="chip">…</span>':'')+
+      MVS.slice(lo,hi).map((m,j)=>'<button data-step="'+(lo+j)+'" class="chip '+(lo+j<idx?'done':lo+j===idx?'cur':'')+'">'+lab(m)+'</button>').join('')+
+      (hi<L?'<span class="chip">…</span>':'');
+    if(idx<L){
+      $('mv').textContent='Nước '+(idx+1)+'/'+L+' · '+lab(MVS[idx]);$('ds').textContent=desc(MVS[idx]);
+      $('stepGuide').textContent='Nhìn thẳng vào mặt được nêu và giữ nguyên hướng cầm. Ô viền màu đánh dấu lớp cần xoay.';
+    }else{
+      $('mv').textContent=L?'Hoàn thành':'Khối đã giải';$('ds').textContent='Mỗi mặt chỉ còn một màu.';
+      $('stepGuide').textContent=L?'Dùng thanh vị trí để xem lại một đoạn bất kỳ.':'Không cần xoay thêm.';
+    }
+    $('seekPanel').hidden=L<30;$('seekBar').max=L;$('seekBar').value=idx;
+    voiceStep(L);hlStep();$('bk').disabled=busy||idx===0;$('nx').disabled=busy||auto||idx>=L;
+    $('rs').disabled=busy;$('pl').textContent=auto?'Dừng':'Tự chạy';$('pl').disabled=busy&&!auto;
+  };
+  function seek(k){
+    if(busy||auto||mode==='sim')return;
+    k=Math.max(0,Math.min(MVS.length,+k));let st=startSt;
+    for(let i=0;i<k;i++)st=applyMv(N,st,MVS[i]);
+    const base=startSt;startSt=st;mk();startSt=base;idx=k;lastSaid=-1;ui();
+  }
+  const smallGo=go;
+  go=async function(){
+    if(lock())return;
+    solving=true;
+    try{
+      if(N<=3){await smallGo();return}
+      const n=N,st=[...FACES].flatMap(f=>g[f].flat());
+      if(st.includes('')){setMsg('Còn ô chưa tô màu. Cần tô đủ '+6*n*n+' ô.',true);return}
+      for(const k of 'WYROGB')if(st.filter(x=>x===k).length!==n*n){
+        setMsg('Mỗi màu cần đúng '+n*n+' ô. Hãy kiểm tra màu '+NM[k]+'.',true);return;
+      }
+      hl([]);$('go').disabled=true;$('res').hidden=true;setMsg('Đang kiểm tra và giải…');await sleep(30);
+      const moves=await BigCube.solve(st,n,t=>setMsg(t));
+      startSt=st;MVS=moves;idx=0;lastSaid=-1;auto=false;
+      $('resT').textContent='Lời giải '+n+'×'+n+' · '+moves.length+' nước';
+      $('res').hidden=false;mk();ui();setMsg(moves.length?'Đã kiểm tra lời giải. Dùng thanh vị trí để chuyển nhanh giữa các nước.':'Khối đã giải xong.');
+      $('res').scrollIntoView({behavior:'smooth'});
+    }catch(e){setMsg(e.message||'Không thể giải trạng thái này. Hãy kiểm tra màu.',true)}
+    finally{solving=false;$('go').disabled=false}
+  };
+  function randomMove(n,last){
+    let f;do{f=FACES[Math.random()*6|0]}while(f===last);
+    return {f,n:[1,-1,2][Math.random()*3|0],l:1+Math.floor(Math.random()*Math.floor(n/2))};
+  }
+  scramble=function(){
+    if(lock())return;let st=solved(N),seq=[],last='';
+    for(let i=0;i<Math.max(25,4*N*N);i++){const m=randomMove(N,last);last=m.f;seq.push(m);st=applyMv(N,st,m)}
+    fillGrid(st,N);$('res').hidden=true;$('scrambleText').hidden=false;
+    $('scrambleText').textContent='Chuỗi xáo từ trạng thái đã giải · '+seq.map(lab).join(' ');
+    setMsg('Đã xáo thử. Bấm Giải để xem từng nước.');
+  };
+  function demoSeq(n,seq,title='Xem thử công thức 3D'){
+    if(lock())return;
+    N=n;MVS=seq;let st=solved(n);
+    for(const m of BigCube.inverse(seq))st=applyMv(n,st,m);
+    startSt=st;idx=0;lastSaid=-1;auto=false;$('resT').textContent=title;$('res').hidden=false;
+    mk();ui();$('res').scrollIntoView({behavior:'smooth'});
+  }
+  demo=function(n,a,r=1){const seq=parse(a);demoSeq(n,Array.from({length:r},()=>seq).flat())};
+  function lesson(title,html,open=false){
+    return '<details class="ls"'+(open?' open':'')+'><summary>'+title+'</summary><div class="lb">'+html+'</div></details>';
+  }
+  function art(n,focus,caption){
+    return '<figure class="lesson-art">'+cubeArt(n,focus)+'<figcaption>'+caption+'</figcaption></figure>';
+  }
+  function seedButton(type,n){
+    const a=n-3,seq=BigCube.seed(n,type,a),s=seq.map(lab).join(' ');
+    return '<div class="alg"><button class="seedDemo" data-seed="'+type+'">Xem 3D</button><span>Xem các nước mẫu</span></div>'+
+      '<details class="notation"><summary>Chuỗi nước xoay</summary><code>'+s+'</code></details>';
+  }
+  function bigLessons(n){
+    const size=n+'×'+n,inner=n-2;
+    return lesson('1. Làm quen với '+size,
+      '<div class="lesson-visual">'+art(n,'center','Tâm · mỗi mảnh một màu')+art(n,'edge','Cạnh · hai màu')+art(n,'corner','Góc · ba màu')+'</div>'+
+      '<p>Giữ một mặt hướng về bạn (F), một mặt hướng lên (U). R, L, D, B lần lượt là phải, trái, dưới và sau.</p>'+
+      '<p>Một chữ là xoay 90° theo chiều kim đồng hồ khi nhìn thẳng vào mặt đó. Dấu ′ đổi chiều, số 2 xoay nửa vòng. Ví dụ <b>2R</b> xoay riêng lớp thứ hai từ mặt phải. <b>Rw</b> xoay hai lớp bên phải cùng lúc.</p>'+
+      '<div class="alg"><code>R U R′ U′</code><button class="dm" data-a="R U R′ U′">Xem 3D</button></div>',true)+
+      lesson('2. Ghép sáu tâm',
+        '<div class="lesson-visual">'+art(n,'bar1','Tạo một dải')+art(n,'bar2','Ghép dải kế')+art(n,'center','Hoàn thành tâm')+'</div>'+
+        '<p>Mỗi tâm có '+inner+'×'+inner+' ô. Chọn màu đầu tiên, dùng các lớp trong để ghép các ô cùng màu thành một hàng. Đưa hàng đó lên mặt đích, rồi ghép hàng tiếp theo.</p>'+
+        '<ol><li>Ghép tâm thứ nhất, sau đó ghép tâm đối diện.</li><li>Ghép bốn tâm còn lại. Giữ hai tâm đã xong ở hai bên và hoàn tác lớp trong sau khi chuyển hàng.</li>'+
+        '<li>Kiểm tra các màu đối diện và thứ tự màu ở góc.'+(n%2?' Tâm chính giữa cho biết màu của mặt.':' Với khối chẵn, đối chiếu với các góc để xác định màu mặt.')+'</li></ol>'+
+        '<p>Ví dụ dưới đây đổi ba mảnh tâm. Quan sát lớp trong được đưa về sau mỗi lần chuyển.</p>'+seedButton('diag',n))+
+      lesson('3. Ghép các cạnh',
+        '<div class="lesson-visual">'+art(n,'edge','Các dải cạnh cần ghép')+'</div>'+
+        '<p>Mỗi cạnh có '+inner+' mảnh hai màu. Tìm các mảnh có cùng cặp màu, rồi xoay lớp trong để đưa chúng cạnh nhau.</p>'+
+        '<ol><li>Đưa các mảnh cần ghép vào cùng một lớp xoay.</li><li>Xoay lớp ngoài để cất dải vừa ghép vào một vị trí trống.</li>'+
+        '<li>Trả lớp trong về để khôi phục tâm. Lặp lại cho các dải còn lại.</li></ol>'+
+        (n%2?'<p>Trên khối lẻ, mảnh cạnh giữa giúp xác định cặp màu cho cả dải.</p>':'<p>Trên khối chẵn, không có mảnh cạnh giữa cố định. Kiểm tra cả hai màu của từng mảnh.</p>')+
+        (n===4||n===5?'<p>Đặt hai mảnh cần ghép ở cạnh trước-phải. Xoay lớp trong để đưa chúng vào cùng cạnh, dùng các mặt ngoài để chuyển cặp, rồi trả lớp trong về. Công thức mẫu dưới đây dùng để quan sát bước chuyển.</p>'+
+          '<div class="alg"><code>Uw′ R U R′ F R′ F′ R Uw</code><button class="dm" data-a="Uw′ R U R′ F R′ F′ R Uw">Xem 3D</button></div>':
+          '<p>Với khối nhiều lớp, ghép từng cặp cùng màu từ phần giữa dải ra ngoài. Sau mỗi lượt, kiểm tra các tâm đã trở về đúng màu.</p>')+
+        '<p>Ví dụ minh họa một phép đổi ba mảnh cạnh, giữ nguyên các tâm.</p>'+seedButton('wing',n))+
+      lesson('4. Giải như Rubik 3×3',
+        '<div class="lesson-visual">'+art(3,'all','Sau khi ghép tâm và cạnh')+'</div>'+
+        '<p>Khi mỗi dải cạnh có cùng hai màu, coi cả dải là một cạnh. Chỉ dùng các mặt ngoài từ đây.</p>'+
+        '<ol><li>Tạo dấu cộng ở mặt đầu và khớp màu bên với tâm.</li><li>Đưa bốn góc vào lớp đầu, rồi ghép các cạnh lớp giữa.</li>'+
+        '<li>Tạo dấu cộng ở mặt cuối. Đưa cạnh và góc về đúng vị trí, sau đó xoay các góc cho đúng hướng.</li></ol>'+
+        '<button class="open3">Mở bài học 3×3</button>')+
+      lesson('5. Kiểm tra và luyện tập',
+        '<p>Nếu đã ghép hết cạnh mà có một dải trông như bị lật, hoặc hai dải cần đổi chỗ, có thể gặp trường hợp chẵn lẻ của khối chẵn.</p>'+
+        (n===4?'<p>Với 4×4, khi gặp trường hợp một cạnh bị lật ở bước cuối, có thể thử công thức sau. Giữ cạnh bị lật ở phía trên trước.</p>'+
+          '<div class="alg"><code>OLL parity</code><button class="dm" data-a="Rw′ U2 Lw F2 Lw′ F2 Rw2 U2 Rw U2 Rw′ U2 F2 Rw2 F2">Xem 3D</button></div>'+
+          '<p>Nếu hai cạnh trên đối diện cần đổi chỗ, đặt chúng ở trên trước và trên sau để xem công thức đổi cặp.</p>'+
+          '<div class="alg"><code>PLL parity</code><button class="dm" data-a="2R2 U2 2R2 Uw2 2R2 2U2">Xem 3D</button></div>':
+          n===5?'<p>Với 5×5, cạnh cuối có thể còn hai mảnh cánh bị đổi chỗ. Đặt cạnh đó ở phía trên trước rồi xem công thức mẫu. Chữ x xoay cả khối như xoay mặt phải.</p>'+
+          '<div class="alg"><code>Đổi hai mảnh cạnh</code><button class="dm" data-a="Rw U2 x Rw U2 Rw U2 Rw′ U2 Lw U2 3Rw′ U2 Rw U2 Rw′ U2 Rw′">Xem 3D</button></div>':
+          '<p>Trường hợp cuối phụ thuộc kích thước và loại cạnh. Dùng phần Giải Rubik để kiểm tra trạng thái và xem từng nước cụ thể.</p>')+
+        '<p>Luyện từng giai đoạn trên mô hình xoay 3D. Xem thêm <a href="https://www.cubeskills.com/tutorials/beginners-method-for-solving-the-5x5-cube" target="_blank" rel="noopener">hướng dẫn ghép tâm và cạnh của CubeSkills</a>.</p>'+
+        '<button class="openSim">Mở mô phỏng 3D</button>');
+  }
+  function shapeLessons(kind){
+    if(kind==='skew'){
+      const pic=(focus,caption)=>'<figure class="lesson-art">'+ShapeLab.picture('skew',focus)+'<figcaption>'+caption+'</figcaption></figure>';
+      return lesson('1. Làm quen với Skewb',pic('all','Skewb 3D')+
+        '<p>Skewb có sáu tâm và tám góc. Mỗi mặt gồm một tâm hình vuông nghiêng và bốn phần góc. Mỗi lần xoay là 120° quanh một đường chéo qua hai góc đối diện.</p>'+
+        '<p>U, R, L, B đánh dấu bốn trục xoay trên mô hình. Dấu ′ đổi chiều. Kéo để nhìn các góc khuất.</p><button class="openSim">Thử xoay 3D</button>',true)+
+        lesson('2. Ghép các góc','<div class="lesson-visual">'+pic('corner','Các góc')+pic('center','Các tâm')+'</div>'+
+          '<p>Chọn một màu làm đáy. Tìm góc có màu đó và hai màu bên tương ứng. Xoay quanh trục đi qua góc để đưa nó về đúng vị trí. Giữ mặt đáy đã ghép ở dưới.</p>')+
+        lesson('3. Đổi vị trí các tâm','<p>Giữ các góc đã ghép ở dưới. Quan sát màu của các tâm còn lại và tìm ba tâm cần chuyển vòng. Thử chuỗi hai trục bên dưới rồi kiểm tra sự thay đổi.</p>'+
+          '<div class="alg"><code>R L′ R′ L</code><button class="shapeDemo" data-kind="skew" data-alg="R L′ R′ L">Xem 3D</button></div>')+
+        lesson('4. Luyện từng trường hợp','<p>Thử xáo nhẹ rồi dùng Lùi một nước để quan sát cách khôi phục. Khi đã quen, ghi lại chuỗi ngắn và thử đảo thứ tự, đổi chiều từng nước.</p><button class="openSim">Mở mô phỏng</button>');
+    }
+    const pyr=kind==='pyr',name=pyr?'Pyraminx':'Megaminx',pic='<figure class="lesson-art">'+ShapeLab.picture(kind)+'<figcaption>'+name+' 3D</figcaption></figure>';
+    const detail=(focus,caption)=>'<figure class="lesson-art">'+ShapeLab.picture(kind,focus)+'<figcaption>'+caption+'</figcaption></figure>';
+    const intro=lesson('1. Làm quen với '+name,pic+
+      (pyr?'<p>Pyraminx có bốn mặt tam giác. Các đỉnh nhỏ xoay riêng được, còn mỗi lần xoay lớp lớn là 120°.</p>'+
+        '<p>U, R, L, B chỉ các đỉnh. Chữ thường u, r, l, b chỉ núm ở đầu đỉnh. Dấu ′ đổi chiều xoay.</p>':
+        '<p>Megaminx có 12 mặt ngũ giác. Mỗi lần xoay một mặt là 72°. Trong mô phỏng, các mặt được đánh số để dễ tìm.</p>')+
+      '<button class="openSim">Thử xoay 3D</button>',true);
+    if(pyr)return intro+
+      lesson('2. Xoay các núm và tâm','<div class="lesson-visual">'+detail('tip','Núm nhỏ')+detail('center','Các mảnh tâm')+'</div>'+
+        '<p>Chọn một màu làm mặt đáy. Xoay các núm nhỏ để màu của chúng khớp với các mảnh ngay bên dưới. Xoay các lớp lớn để các tâm ở mặt đáy cùng màu.</p>')+
+      lesson('3. Ghép ba cạnh đáy','<div class="lesson-visual">'+detail('edge','Các mảnh cạnh')+'</div>'+
+        '<p>Tìm ba mảnh cạnh có màu của mặt đáy. Xoay lớp bên cạnh để đưa từng cạnh vào giữa hai tâm tương ứng. Nếu cạnh đã nằm sai, đưa nó lên lớp trên rồi thử lại.</p>')+
+      lesson('4. Xử lý ba cạnh cuối','<p>Giữ mặt đã ghép ở dưới. Quan sát màu hướng lên của ba cạnh còn lại và xác định cạnh nào đã đúng. Đổi góc cầm để đưa cạnh đúng về phía sau trước khi thử công thức.</p>'+
+        '<div class="alg"><code>R U R′ U R U R′</code><button class="shapeDemo" data-alg="R U R′ U R U R′">Thử 3D</button></div>'+
+        '<p>Công thức là một mẫu thao tác. Sau mỗi lượt, nhìn lại ba cạnh để chọn hướng cầm tiếp theo. Cuối cùng chỉnh các núm nhỏ. Xem thêm <a href="https://mastercubestore.com/content/47-pyraminx-guide-nybegyndere" target="_blank" rel="noopener">hình cho từng trường hợp</a>.</p>');
+    return intro+
+      lesson('2. Ghép mặt đầu và các lớp quanh nó','<div class="lesson-visual">'+detail('center','Tâm')+detail('edge','Cạnh')+detail('corner','Góc')+'</div>'+
+        '<p>Chọn một màu làm đáy. Ghép năm cạnh thành hình sao quanh tâm, khớp cả màu bên cạnh. Đưa năm góc vào giữa các cạnh.</p>'+
+        '<p>Tiếp tục từng mặt quanh đáy. Tìm cạnh có hai màu cần thiết ở lớp trên, xoay để nó nằm trên khe tương ứng rồi đưa xuống. Ghép góc sau cạnh.</p>')+
+      lesson('3. Tiếp tục lên phía đối diện','<p>Giữ phần đã hoàn thành ở dưới. Chọn mặt kế tiếp có nhiều cạnh đã khớp, ghép từng cạnh và góc. Xoay cả khối khi cần nhìn rõ khe trống.</p>')+
+      lesson('4. Ngôi sao và lớp cuối','<p>Hướng mặt cuối lên trên. Tạo ngôi sao năm cạnh trước, sau đó xoay mặt trên để so màu bên với các tâm.</p>'+
+        '<ol><li>Đổi vị trí các cạnh cho khớp màu bên.</li><li>Tìm góc có đủ ba màu của ba mặt quanh nó và đưa về đúng vị trí.</li>'+
+        '<li>Xoay từng góc cho đúng hướng. Giữ nguyên hướng cầm trong lúc thực hiện công thức của trường hợp đó.</li></ol>'+
+        '<div class="alg"><code>Thử hai mặt kề</code><button class="shapeDemo" data-kind="mega" data-alg="1 2 1′ 2′">Xem 3D</button></div>'+
+        '<p>Hướng dẫn có hình cho từng trường hợp tại <a href="https://www.gancube.com/pages/megaminx-guide-of-gan" target="_blank" rel="noopener">hướng dẫn Megaminx của GAN</a>. Dùng mô phỏng để quan sát từng mặt.</p><button class="openSim">Mở mô phỏng</button>');
+  }
+  const oldLessons=renderLessons;
+  renderLessons=function(){
+    if(learnKind===2||learnKind===3){LV=learnKind;oldLessons()}
+    else if(typeof learnKind==='number')$('lessons').innerHTML=bigLessons(learnKind);
+    else $('lessons').innerHTML=shapeLessons(learnKind);
+    activeSizes();
+  };
+  function simN(){return +simKind.slice(1)}
+  function clearShapeSolution(){
+    shapeSolution=[];shapeIndex=0;$('shapeSolutionPanel').hidden=true;
+  }
+  function renderShapeSolution(){
+    const len=shapeSolution.length,active=shapeIndex<len;
+    $('shapeSolutionPanel').hidden=false;
+    $('shapeSolutionText').textContent=len?'Đã thực hiện '+shapeIndex+'/'+len+' nước.':'Khối đã giải.';
+    $('shapeSolutionMoves').textContent=shapeSolution.map(m=>m.id+(m.dir<0?'′':'')).join(' ');
+    $('shapeNext').disabled=$('shapeAuto').disabled=!active||simRunning||ShapeLab.status().busy;
+  }
+  async function shapeSolutionStep(){
+    if(lock()||shapeIndex>=shapeSolution.length)return;
+    const m=shapeSolution[shapeIndex];simRunning=true;simStatus();renderShapeSolution();
+    try{if(await ShapeLab.turn(m.id,m.dir,false))shapeIndex++}
+    finally{simRunning=false;simStatus();renderShapeSolution()}
+  }
+  function shapeSwatches(){
+    const box=$('shapeSwatches');box.replaceChildren();
+    ShapeLab.swatches().forEach((color,i)=>{
+      const b=document.createElement('button'),dot=document.createElement('span');
+      dot.className='shape-swatch-dot';dot.style.background=color;b.append(dot,document.createTextNode('Màu '+(i+1)));
+      b.classList.toggle('on',i===0);b.setAttribute('aria-pressed',String(i===0));
+      b.onclick=()=>{
+        ShapeLab.setPaint(i);ShapeLab.showReference(false);
+        for(const x of box.children){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))}
+      };box.append(b);
+    });
+  }
+  function simSelect(){
+    simKind=$('simType').value;const cube=simKind[0]==='c'&&simKind.length===2;
+    clearShapeSolution();$('shapeEditError').textContent='';
+    $('shapeEditor').hidden=!['pyr','skew'].includes(simKind);
+    $('simCubeControls').hidden=!cube;$('simShapeControls').hidden=cube;$('shapeCanvas').hidden=cube;
+    $('shapeNotation').hidden=cube;
+    $('shapeError').textContent='';
+    $('simSend').hidden=!cube;$('res').hidden=!cube;
+    $('simDir').querySelector('[value="2"]').disabled=!cube;if(!cube&&$('simDir').value==='2')$('simDir').value='1';
+    if(cube){
+      N=simN();$('simDepth').innerHTML='';
+      for(let l=1;l<=Math.ceil(N/2);l++)$('simDepth').add(new Option(l===1?'Mặt ngoài':('Riêng lớp thứ '+l),'s'+l));
+      for(let w=2;w<=Math.floor(N/2);w++)$('simDepth').add(new Option('Hai/nhiều lớp ngoài · '+w,'w'+w));
+      $('resT').textContent='Mô hình xoay 3D';simReset();
+    }else{
+      $('simShapeFace').innerHTML='';
+      for(const id of ShapeLab.labels(simKind)){
+        const label=simKind==='mega'?'Mặt '+id:simKind==='skew'?'Trục '+id:(id===id.toLowerCase()?'Núm '+id.toUpperCase():'Đỉnh '+id);
+        $('simShapeFace').add(new Option(label,id));
+      }
+      ShapeLab.mount($('shapeCanvas'),simKind,simStatus);
+    }
+    simStatus();
+  }
+  function simStatus(){
+    const cube=simKind[0]==='c'&&simKind.length===2,history=cube?simMoves:ShapeLab.status().history;
+    const last=history[history.length-1];
+    $('simRead').textContent='Đã xoay '+history.length+' nước'+(last?' · Nước cuối '+(cube?lab(last):last.id+(last.dir<0?'′':'')):'.');
+    const shape=ShapeLab.status(),editing=!cube&&shape.editing;
+    const disabled=simRunning||busy||(!cube&&shape.busy)||editing;
+    $('simType').disabled=simRunning||busy||(!cube&&shape.busy);
+    for(const id of ['simGo','simShuffle','simReset','simSend','simFace','simDepth','simDir','simShapeFace'])$(id).disabled=disabled;
+    $('simUndo').disabled=disabled||!history.length;$('simSolve').disabled=disabled||!history.length;
+    $('shapeEditStart').hidden=editing;$('shapeEditControls').hidden=!editing;
+    $('shapeEditStart').disabled=simRunning||busy||shape.busy;
+    $('shapeEditProgress').textContent='Đã tô '+shape.filled+'/'+shape.total+' ô.';
+    $('shapeReference').textContent=shape.reference?'Quay lại tô màu':'Xem mẫu màu';
+    $('shapeReference').setAttribute('aria-pressed',String(shape.reference));
+    $('shapeEditSolve').disabled=simRunning||!editing||shape.filled!==shape.total;
+    $('shapeEditClear').disabled=$('shapeEditCancel').disabled=$('shapeEditExample').disabled=simRunning;
+    $('shapeCanvas').style.pointerEvents=simRunning&&editing?'none':'';
+  }
+  function simReset(){
+    if(simRunning||busy)return;
+    if(simKind[0]==='c'&&simKind.length===2){
+      N=simN();simMoves=[];simState=solved(N);startSt=simState.slice();MVS=[];idx=0;mk();
+    }else ShapeLab.reset();
+    simStatus();
+  }
+  async function simTurn(m,record=true,source='manual'){
+    busy=true;simStatus();await turn(m);simState=applyMv(N,simState,m);
+    if(record)simMoves.push(m);busy=false;simStatus();
+    window.dispatchEvent(new CustomEvent('rubik-move',{detail:{move:{...m},source,state:simState.slice(),size:N}}));
+  }
+  async function manual(m,source='manual'){
+    if(lock()||!['sim','train'].includes(mode)||simKind[0]!=='c')return false;
+    if(!window.dispatchEvent(new CustomEvent('rubik-before-move',{cancelable:true,detail:{move:m,source}})))return false;
+    await simTurn(m,true,source);return true;
+  }
+  function restore(n,st,history=[]){
+    if(lock()||!['sim','train'].includes(mode))return false;
+    N=n;simKind='c'+n;$('simType').value=simKind;
+    simState=st.slice();simMoves=history.map(m=>({...m}));startSt=st.slice();MVS=[];idx=0;
+    $('res').hidden=false;$('resT').textContent='Mô hình xoay 3D';mk();simStatus();
+    window.dispatchEvent(new CustomEvent('rubik-restore',{detail:{size:n}}));return true;
+  }
+  function loadMoves(n,moves){
+    let st=solved(n);for(const m of moves)st=applyMv(n,st,m);
+    return restore(n,st,moves);
+  }
+  async function hint(){
+    const st=simState.slice(),n=N;
+    if([...FACES].every((f,i)=>st.slice(i*n*n,(i+1)*n*n).every(c=>c===st[i*n*n])))return [];
+    if(n===2)return solve2(st)||[];
+    if(n===3)return await solve3(st);
+    return await BigCube.solve(st,n);
+  }
+  function simMove(){
+    const d=$('simDepth').value,m={f:$('simFace').value,n:+$('simDir').value};
+    if(d[0]==='s')m.l=+d.slice(1);else m.w=+d.slice(1);return m;
+  }
+  async function simAction(action){
+    if(lock()||ShapeLab.status().busy)return;
+    const cube=simKind[0]==='c'&&simKind.length===2;
+    if(!cube&&ShapeLab.status().editing)return;
+    if(!cube)clearShapeSolution();
+    if(action==='reset'){simReset();return}
+    if(action==='shuffle'){
+      if(!cube){ShapeLab.shuffle();return}
+      simMoves=[];simState=solved(N);let last='';
+      for(let i=0;i<Math.max(20,N*5);i++){const m=randomMove(N,last);last=m.f;simMoves.push(m);simState=applyMv(N,simState,m)}
+      startSt=simState.slice();mk();simStatus();
+      window.dispatchEvent(new CustomEvent('rubik-restore',{detail:{size:N}}));return;
+    }
+    if(action==='turn'){
+      if(cube)await manual(simMove());
+      else {simRunning=true;simStatus();try{await ShapeLab.turn($('simShapeFace').value,+$('simDir').value)}finally{simRunning=false;simStatus()}}
+    }else if(action==='undo'){
+      if(cube){if(simMoves.length)await simTurn(reverse(simMoves.pop()),false,'undo')}
+      else {simRunning=true;simStatus();try{await ShapeLab.undo()}finally{simRunning=false;simStatus()}}
+    }else if(action==='solve'){
+      simRunning=true;simStatus();
+      try{
+        if(cube){const saved=SP;SP=.2;try{while(simMoves.length)await simTurn(reverse(simMoves.pop()),false,'return')}finally{SP=saved}}
+        else await ShapeLab.solve();
+      }finally{simRunning=false;simStatus()}
+    }
+  }
+  function openSim(kind){
+    if(lock())return;
+    $('simType').value=typeof kind==='number'?'c'+kind:kind;
+    if(mode==='sim')simSelect();else showMode('sim');
+    $('simBox').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function wire(){
+    sizeArt();document.body.dataset.mode='solve';activeSizes();
+    $('mSolve').onclick=()=>showMode('solve');$('mSim').onclick=()=>showMode('sim');$('mLearn').onclick=()=>showMode('learn');$('mTrain').onclick=()=>showMode('train');
+    document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{
+      const n=+b.dataset.size;selectSize(n);
+      if(n>=4&&!lock())$('faceEditor').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.querySelectorAll('[data-learn-size],[data-learn-shape]').forEach(b=>b.onclick=()=>{
+      if(lock())return;learnKind=b.dataset.learnSize?+b.dataset.learnSize:b.dataset.learnShape;
+      $('res').hidden=true;renderLessons();
+    });
+    $('lessons').onclick=e=>{
+      const b=e.target.closest('button');if(!b||lock())return;
+      if(b.classList.contains('dm'))demo(learnKind,b.dataset.a,+b.dataset.r||1);
+      if(b.classList.contains('seedDemo')){
+        const n=learnKind;demoSeq(n,BigCube.seed(n,b.dataset.seed,n-3),'Minh họa '+(b.dataset.seed==='wing'?'ghép cạnh':'đổi tâm')+' · '+n+'×'+n);
+      }
+      if(b.classList.contains('open3')){learnKind=3;$('res').hidden=true;renderLessons();$('learnSizes').scrollIntoView({behavior:'smooth'})}
+      if(b.classList.contains('openSim'))openSim(learnKind);
+      if(b.classList.contains('shapeDemo')){
+        const seq=b.dataset.alg.replace(/′/g,"'").split(/\s+/).map(t=>({id:t.replace(/'$/,''),dir:t.endsWith("'")?-1:1}));
+        openSim(b.dataset.kind||'pyr');ShapeLab.prepare(seq);simAction('solve');
+      }
+    };
+    $('simType').onchange=()=>{if(!lock())simSelect()};
+    for(const [id,action] of [['simGo','turn'],['simUndo','undo'],['simShuffle','shuffle'],['simSolve','solve'],['simReset','reset']])
+      $(id).onclick=()=>simAction(action);
+    $('simSend').onclick=()=>{
+      if(lock())return;const n=simN(),st=simState.slice();showMode('solve');setN(n);fillGrid(st,n);
+      setMsg('Đã chuyển trạng thái từ mô phỏng. Bấm Giải để xem lời giải.');
+    };
+    $('algApply').onclick=()=>{
+      if(lock())return;
+      try{
+        const seq=parse($('algInput').value);
+        if(!seq.length)throw Error('Hãy nhập ít nhất một nước xoay.');
+        if(seq.some(m=>!m.rot&&((m.l||1)>N||(m.w||1)>=N)))throw Error('Có lớp xoay vượt kích thước khối.');
+        let st=solved(N);for(const m of seq)st=applyMv(N,st,m);
+        fillGrid(st,N);$('res').hidden=true;$('scrambleText').hidden=false;$('scrambleText').textContent='Chuỗi đã nhập · '+seq.map(lab).join(' ');
+        setMsg('Đã áp dụng chuỗi. Bấm Giải để xem lời giải.');
+      }catch(e){setMsg(e.message,true)}
+    };
+    $('shapeApply').onclick=()=>{
+      if(lock()||ShapeLab.status().editing)return;
+      const valid=ShapeLab.labels(simKind),parts=$('shapeInput').value.trim().split(/\s+/),seq=[];
+      for(const part of parts){
+        const m=part.replace(/′/g,"'").match(/^(\d+|[URLBurlb])(')?$/);
+        if(!m||!valid.includes(m[1])){$('shapeError').textContent='Ký hiệu chưa đúng với hình đang chọn.';return}
+        seq.push({id:m[1],dir:m[2]?-1:1});
+      }
+      clearShapeSolution();ShapeLab.load(seq);$('shapeError').textContent='Đã áp dụng '+seq.length+' nước. Bấm xoay về để hoàn tác.';
+    };
+    $('shapeEditStart').onclick=()=>{
+      if(lock())return;clearShapeSolution();$('shapeEditError').textContent='';
+      if(ShapeLab.beginEdit())shapeSwatches();
+    };
+    $('shapeReference').onclick=()=>{if(!simRunning)ShapeLab.showReference(!ShapeLab.status().reference)};
+    $('shapeEditClear').onclick=()=>{if(!simRunning){ShapeLab.clearEdit();$('shapeEditError').textContent=''}};
+    $('shapeEditExample').onclick=()=>{
+      if(simRunning||!ShapeLab.status().editing)return;
+      const model=ShapeLab.model(simKind);let colors=model.cells.map(c=>c.face),last='';
+      for(let i=0;i<12;i++){
+        const ids=model.labels.filter(id=>id!==last),id=ids[Math.random()*ids.length|0];
+        colors=ShapeSolver.move(simKind,colors,{id,dir:Math.random()<.5?1:-1});last=id;
+      }
+      ShapeLab.setEditColors(colors);$('shapeEditError').textContent='Đã nạp mẫu xáo.';
+    };
+    $('shapeEditCancel').onclick=()=>{if(!simRunning){ShapeLab.cancelEdit();$('shapeEditError').textContent=''}};
+    $('shapeEditSolve').onclick=async()=>{
+      if(lock()||!ShapeLab.status().editing)return;
+      simRunning=true;simStatus();$('shapeEditError').textContent='Đang kiểm tra màu…';
+      try{
+        const seq=await ShapeSolver.solve(simKind,ShapeLab.colors(),t=>$('shapeEditError').textContent=t);
+        ShapeLab.acceptEdit();shapeSolution=seq;shapeIndex=0;$('shapeEditError').textContent='Đã tìm thấy lời giải.';
+        renderShapeSolution();
+      }catch(e){$('shapeEditError').textContent=e.message||'Hãy kiểm tra lại màu.'}
+      finally{simRunning=false;simStatus();if(!$('shapeSolutionPanel').hidden)renderShapeSolution()}
+    };
+    $('shapeNext').onclick=shapeSolutionStep;
+    $('shapeAuto').onclick=async()=>{
+      if(lock())return;simRunning=true;renderShapeSolution();
+      try{
+        while(shapeIndex<shapeSolution.length){
+          const m=shapeSolution[shapeIndex];if(!await ShapeLab.turn(m.id,m.dir,false))break;shapeIndex++;
+        }
+      }finally{simRunning=false;simStatus();renderShapeSolution()}
+    };
+    $('net').addEventListener('click',e=>{if(lock()){e.preventDefault();e.stopImmediatePropagation()}},true);
+    $('net').addEventListener('click',e=>{if(e.target.dataset.f){
+      const d=e.target.dataset;e.target.setAttribute('aria-label','Mặt '+FN[d.f]+', hàng '+(+d.r+1)+', ô '+(+d.c+1)+', '+NM[cur]);
+      $('res').hidden=true;$('scrambleText').hidden=true;setMsg('');
+      window.dispatchEvent(new CustomEvent('rubik-color-change'));
+    }});
+    $('seekBar').onchange=e=>seek(e.target.value);
+    $('chips').onclick=e=>{const b=e.target.closest('[data-step]');if(b)seek(b.dataset.step)};
+    window.addEventListener('resize',()=>{if(mode==='sim'&&simKind.length>2)ShapeLab.render()});
+  }
+  wireLearn=wire;
+  wireKeys=function(){
+    document.addEventListener('keydown',e=>{
+      if(mode==='sim'||mode==='train'||e.ctrlKey||e.metaKey||e.altKey||$('res').hidden||!$('cm').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;
+      if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+      else if(e.key==='ArrowLeft'){e.preventDefault();auto=false;step(-1)}
+      else if(e.key===' '){e.preventDefault();play()}
+      else if(e.key==='Home'){e.preventDefault();rst()}
+    });
+  };
+  loadHash=function(){
+    const m=location.hash.match(/^#c=([2-9])-([WYROGB]+)$/);if(!m)return;
+    const n=+m[1];if(m[2].length!==6*n*n)return;
+    setN(n);fillGrid([...m[2]],n);go();
+  };
+  return {
+    mode:()=>mode,size:()=>N,kind:()=>simKind,state:()=>simState.slice(),history:()=>simMoves.map(m=>({...m})),
+    locked:lock,show:showMode,move:manual,restore,loadMoves,hint,selectSize,
+    reset:()=>restore(N,solved(N)),view:()=>$('vw').click(),
+    redraw:()=>{if(['sim','train'].includes(mode)&&simKind[0]==='c'&&!lock()){startSt=simState.slice();mk()}},
+    solved
+  };
+})();
+
+// Polygon models for Pyraminx, Megaminx and Skewb.
+const ShapeLab=(()=>{
+  const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),
+    scale=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),
+    cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+    norm=a=>scale(a,1/Math.hypot(...a));
+  const rot=(p,axis,t)=>add(add(scale(p,Math.cos(t)),scale(cross(axis,p),Math.sin(t))),scale(axis,dot(axis,p)*(1-Math.cos(t))));
+  const avg=a=>scale(a.reduce(add,[0,0,0]),1/a.length);
+  const palette=['#f4f4f4','#f7cc36','#ef6989','#ff882c','#4ac77c','#408ce9','#b282f2','#82d8d0','#e99f46','#a7c65a','#e57ac6','#8297b7'];
+  function tetra(){
+    const V=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],cells=[];
+    for(let face=0;face<4;face++){
+      const vv=V.filter((_,i)=>i!==face);let [a,b,c]=vv;
+      if(dot(cross(sub(b,a),sub(c,a)),avg(vv))<0)[b,c]=[c,b];
+      const at=(i,j)=>add(a,add(scale(sub(b,a),i/3),scale(sub(c,a),j/3)));
+      function cell(poly){
+        const site=avg(poly),peak=Math.max(...V.map(v=>(dot(site,v)+1)/4));
+        cells.push({poly,site,normal:norm(avg(vv)),face,type:peak>2/3?'tip':peak>1/2?'center':'edge'});
+      }
+      for(let i=0;i<3;i++)for(let j=0;i+j<3;j++){
+        cell([at(i,j),at(i+1,j),at(i,j+1)]);
+        if(i+j<2)cell([at(i+1,j),at(i+1,j+1),at(i,j+1)]);
+      }
+    }
+    const names=['U','R','L','B'],axes={};
+    names.forEach((s,i)=>{
+      axes[s]={axis:norm(V[i]),select:c=>(dot(c.site,V[i])+1)/4>1/3};
+      axes[s.toLowerCase()]={axis:norm(V[i]),select:c=>(dot(c.site,V[i])+1)/4>2/3};
+    });
+    return {cells,axes,markers:names.map((id,i)=>({id,p:scale(V[i],1.12),n:norm(V[i])})),
+      angle:2*Math.PI/3,labels:[...names,...names.map(x=>x.toLowerCase())]};
+  }
+  function skewb(){
+    const cells=[],axes={},names=['U','R','L','B'];
+    const V=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+    const normals=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    normals.forEach((normal,face)=>{
+      const u=norm(cross(normal,Math.abs(normal[1])<.9?[0,1,0]:[0,0,1])),v=cross(normal,u);
+      const at=(x,y)=>add(normal,add(scale(u,x),scale(v,y)));
+      const cell=(poly,type)=>cells.push({poly,site:avg(poly),normal,face,type});
+      cell([at(1,0),at(0,1),at(-1,0),at(0,-1)],'center');
+      for(const [x,y] of [[1,1],[-1,1],[-1,-1],[1,-1]])cell([at(x,y),at(x,0),at(0,y)],'corner');
+    });
+    names.forEach((id,i)=>axes[id]={axis:norm(V[i]),select:c=>dot(c.site,V[i])>1e-8});
+    return {cells,axes,labels:names,angle:2*Math.PI/3,
+      markers:names.map((id,i)=>({id,p:scale(V[i],1.10),n:norm(V[i])}))};
+  }
+  function mega(){
+    const phi=(1+Math.sqrt(5))/2,V=[];
+    for(const a of [-1,1])for(const b of [-1,1])V.push([0,a,b*phi],[a,b*phi,0],[b*phi,0,a]);
+    const near=(a,b)=>Math.abs(Math.hypot(...sub(a,b))-2)<1e-5,tri=[];
+    for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)for(let k=j+1;k<12;k++)
+      if(near(V[i],V[j])&&near(V[j],V[k])&&near(V[k],V[i]))tri.push({ids:[i,j,k],p:avg([V[i],V[j],V[k]])});
+    const cells=[],axes={},labels=[];
+    function clip(poly,site,other){
+      const n=[other[0]-site[0],other[1]-site[1]],limit=(other[0]**2+other[1]**2-site[0]**2-site[1]**2)/2;
+      const val=p=>p[0]*n[0]+p[1]*n[1]-limit,out=[];
+      for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],va=val(a),vb=val(b);
+        if(va<=1e-8)out.push(a);
+        if((va<0)!==(vb<0)){const t=va/(va-vb);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])}
+      }return out;
+    }
+    for(let f=0;f<12;f++){
+      const normal=norm(V[f]),corn=tri.filter(t=>t.ids.includes(f)).map(t=>t.p),center=avg(corn);
+      const u=norm(sub(corn[0],center)),v=norm(cross(normal,u));
+      const to2=p=>[dot(sub(p,center),u),dot(sub(p,center),v)];
+      const to3=p=>add(center,add(scale(u,p[0]),scale(v,p[1])));
+      const pent=corn.map(to2).sort((a,b)=>Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]));
+      const sites=[[0,0]];
+      for(let i=0;i<5;i++){sites.push(scale(pent[i],.70));sites.push(scale(add(pent[i],pent[(i+1)%5]),.42))}
+      for(const [j,s] of sites.entries()){let poly=pent.map(p=>p.slice());
+        for(const o of sites)if(o!==s)poly=clip(poly,s,o);
+        cells.push({poly:poly.map(to3),site:to3(s),normal,face:f,type:j===0?'center':j%2?'corner':'edge'});
+      }
+    }
+    for(let f=0;f<12;f++){
+      const axis=norm(V[f]),chosen=new Set([f]);
+      for(let j=0;j<12;j++)if(near(V[f],V[j])){
+        const row=cells.filter(c=>c.face===j).sort((a,b)=>dot(b.site,axis)-dot(a.site,axis));
+        for(const c of row.slice(0,3))chosen.add(c);
+      }
+      const id=String(f+1);labels.push(id);axes[id]={axis,select:c=>chosen.has(c.face)||chosen.has(c)};
+    }
+    return {cells,axes,markers:labels.map((id,i)=>({id,p:cells.find(c=>c.face===i).site,n:cells.find(c=>c.face===i).normal})),
+      angle:2*Math.PI/5,labels};
+  }
+  const models={};
+  function model(kind){
+    if(models[kind])return models[kind];
+    const m=kind==='pyr'?tetra():kind==='skew'?skewb():mega();
+    for(const a of Object.values(m.axes)){
+      const map=[];
+      for(let i=0;i<m.cells.length;i++){
+        const c=m.cells[i];if(!a.select(c)){map.push(i);continue}
+        const p=rot(c.site,a.axis,-m.angle);let best=-1,dist=Infinity;
+        m.cells.forEach((d,j)=>{const q=sub(d.site,p),s=dot(q,q);if(s<dist){dist=s;best=j}});
+        if(dist>1e-7)throw Error('Không khớp hình học của khối.');
+        map.push(best);
+      }
+      if(new Set(map).size!==map.length)throw Error('Phép xoay không hợp lệ.');
+      a.map=map;
+    }
+    return models[kind]=m;
+  }
+  function project(p,rx,ry){return rot(rot(p,[0,1,0],ry),[1,0,0],rx)}
+  function paintData(m,colors,rx,ry,anim){
+    const out=[];
+    m.cells.forEach((c,i)=>{
+      const moving=anim&&anim.axis.select(c),transform=p=>project(moving?rot(p,anim.axis.axis,anim.t):p,rx,ry);
+      const poly=c.poly.map(transform),normal=transform(c.normal);
+      if(normal[2]>.015)out.push({poly,depth:avg(poly)[2],color:palette[colors[i]]||'#8792a5',face:c.face,type:c.type,index:i});
+    });
+    return out.sort((a,b)=>a.depth-b.depth);
+  }
+  function points(poly,s,cx,cy){return poly.map(p=>[cx+p[0]*s,cy-p[1]*s])}
+  function picture(kind,focus='all'){
+    const m=model(kind),data=paintData(m,m.cells.map(c=>c.face),-.34,.45,null);
+    return '<svg class="shape-art" viewBox="0 0 240 210" role="img" aria-label="'+(kind==='pyr'?'Pyraminx':kind==='skew'?'Skewb':'Megaminx')+' 3D">'+
+      data.map(d=>'<polygon points="'+points(d.poly,65,120,105).map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')+'" fill="'+(focus==='all'||d.type===focus?d.color:'#aab4c4')+'" stroke="#172033" stroke-width="2" stroke-linejoin="round"/>').join('')+'</svg>';
+  }
+  let state=null;
+  function render(anim=null){
+    if(!state)return;
+    const {canvas,m,colors,rx,ry}=state,rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    if(!rect.width||!rect.height)return;
+    const w=rect.width,h=rect.height;
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+    const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const s=Math.min(w,h)*.34;
+    const visibleColors=state.reference?m.cells.map(c=>c.face):colors;
+    for(const d of paintData(m,visibleColors,rx,ry,anim)){
+      const p=points(d.poly,s,w/2,h/2);if(!p.length)continue;
+      ctx.beginPath();ctx.moveTo(...p[0]);for(const q of p.slice(1))ctx.lineTo(...q);
+      ctx.closePath();ctx.fillStyle=d.color;ctx.fill();ctx.strokeStyle='#172033';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+    }
+    const marks=state.editing?Array.from({length:Math.max(...m.cells.map(c=>c.face))+1},(_,i)=>{
+      const group=m.cells.filter(c=>c.face===i);
+      return {id:String(i+1),p:avg(group.map(c=>c.site)),n:group[0].normal};
+    }):m.markers;
+    for(const mark of marks){
+      const p=project(mark.p,rx,ry),n=project(mark.n,rx,ry);
+      if(n[2]<.2)continue;
+      const x=w/2+p[0]*s,y=h/2-p[1]*s;
+      ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fillStyle='#172033dd';ctx.fill();
+      ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(mark.id,x,y);
+    }
+  }
+  function hit(canvas,x,y){
+    if(!state)return null;
+    const rect=canvas.getBoundingClientRect(),s=Math.min(rect.width,rect.height)*.34;
+    const px=x-rect.left,py=y-rect.top;
+    const inside=poly=>{
+      let yes=false;
+      for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+        const [xi,yi]=poly[i],[xj,yj]=poly[j];
+        if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)yes=!yes;
+      }return yes;
+    };
+    const data=paintData(state.m,state.colors,state.rx,state.ry,null).reverse();
+    return data.find(d=>inside(points(d.poly,s,rect.width/2,rect.height/2)))?.index??null;
+  }
+  function mount(canvas,kind,callback){
+    const m=model(kind);state={canvas,m,kind,callback,colors:m.cells.map(c=>c.face),history:[],rx:-.34,ry:.45,busy:false,editing:false,paint:0};
+    let drag=null;
+    canvas.onpointerdown=e=>{
+      drag={x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,moved:false,index:state.editing?hit(canvas,e.clientX,e.clientY):null};
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove=e=>{
+      if(!drag||!state)return;
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+      if(drag.moved){
+        state.ry+=(e.clientX-drag.px)*.009;state.rx=Math.max(-1.5,Math.min(1.5,state.rx+(e.clientY-drag.py)*.009));
+        drag.px=e.clientX;drag.py=e.clientY;render();
+      }
+    };
+    canvas.onpointerup=()=>{
+      if(drag&&state?.editing&&!state.reference&&!drag.moved&&drag.index!==null){
+        state.colors[drag.index]=state.paint;render();state.callback();
+      }drag=null;
+    };
+    canvas.onpointercancel=()=>{drag=null};
+    render();callback();
+  }
+  function beginEdit(){
+    if(!state||state.busy||state.editing)return false;
+    state.snapshot={colors:state.colors.slice(),history:state.history.slice()};
+    state.editing=true;state.reference=false;state.colors=state.m.cells.map(()=>-1);state.history=[];state.paint=0;render();state.callback();return true;
+  }
+  function cancelEdit(){
+    if(!state?.editing)return;
+    state.colors=state.snapshot.colors;state.history=state.snapshot.history;state.snapshot=null;state.editing=false;state.reference=false;render();state.callback();
+  }
+  function acceptEdit(){
+    if(!state?.editing)return;
+    state.snapshot=null;state.editing=false;state.reference=false;state.history=[];render();state.callback();
+  }
+  function clearEdit(){
+    if(!state?.editing)return;state.reference=false;state.colors=state.m.cells.map(()=>-1);render();state.callback();
+  }
+  function setPaint(c){if(state?.editing)state.paint=c}
+  function showReference(on){if(state?.editing){state.reference=!!on;render();state.callback()}}
+  function setEditColors(colors){
+    if(!state?.editing||colors.length!==state.colors.length)return false;
+    state.reference=false;state.colors=colors.slice();render();state.callback();return true;
+  }
+  function commit(id,dir){
+    const a=state.m.axes[id],out=state.colors.slice();
+    for(let i=0;i<out.length;i++){const j=dir>0?a.map[i]:a.map.indexOf(i);out[j]=state.colors[i]}
+    state.colors=out;
+  }
+  async function turn(id,dir=1,record=true,duration=280){
+    if(!state||state.busy||state.editing||!state.m.axes[id])return false;
+    const s=state,a=s.m.axes[id];s.busy=true;
+    await new Promise(resolve=>{
+      const t0=performance.now();
+      const frame=t=>{const p=Math.min(1,(t-t0)/duration);render({axis:a,t:-s.m.angle*dir*(p*p*(3-2*p))});
+        if(p<1)requestAnimationFrame(frame);else resolve()};
+      requestAnimationFrame(frame);
+    });
+    commit(id,dir);if(record)s.history.push({id,dir});s.busy=false;render();s.callback();
+    if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('rubik-shape-move'));return true;
+  }
+  function reset(){if(!state||state.busy)return;state.colors=state.m.cells.map(c=>c.face);state.history=[];render();state.callback()}
+  function shuffle(){
+    if(!state||state.busy)return;reset();
+    for(let i=0;i<18;i++){const id=state.m.labels[Math.random()*state.m.labels.length|0],dir=Math.random()<.5?1:-1;
+      commit(id,dir);state.history.push({id,dir})}render();state.callback();
+  }
+  async function undo(){if(!state||state.busy||!state.history.length)return;const m=state.history.pop();await turn(m.id,-m.dir,false)}
+  async function solve(){if(!state||state.busy)return;while(state.history.length){const m=state.history.pop();await turn(m.id,-m.dir,false,130)}}
+  function prepare(sequence){
+    reset();
+    for(const m of [...sequence].reverse()){
+      commit(m.id,-m.dir);state.history.push({id:m.id,dir:-m.dir});
+    }
+    render();state.callback();
+  }
+  function load(sequence){
+    if(!state||state.busy||sequence.some(m=>!state.m.axes[m.id]))return false;
+    reset();
+    for(const m of sequence){commit(m.id,m.dir);state.history.push({...m})}
+    render();state.callback();return true;
+  }
+  function view(){if(state){state.rx=-.34;state.ry=.45;render()}}
+  return {mount,turn,reset,shuffle,undo,solve,prepare,load,view,picture,beginEdit,cancelEdit,acceptEdit,clearEdit,setPaint,setEditColors,showReference,
+    colors:()=>state?.colors.slice()||[],swatches:()=>palette.slice(0,state?Math.max(...state.m.cells.map(c=>c.face))+1:0),
+    labels:k=>model(k).labels,
+    status:()=>({busy:!!state?.busy,editing:!!state?.editing,reference:!!state?.reference,filled:state?.colors.filter(c=>c>=0).length||0,
+      total:state?.colors.length||0,history:state?.history.slice()||[]}),render,model};
+})();
+
+// Search the 3D sticker permutations for a Pyraminx or Skewb position.
+const ShapeSolver=(()=>{
+  const invert=m=>({id:m.id,dir:-m.dir});
+  function apply(colors,map){
+    const out=Array(colors.length);for(let i=0;i<map.length;i++)out[map[i]]=colors[i];return out;
+  }
+  function move(kind,colors,m){
+    const map=ShapeLab.model(kind).axes[m.id].map;
+    if(m.dir>0)return apply(colors,map);
+    const out=Array(colors.length);for(let i=0;i<map.length;i++)out[i]=colors[map[i]];return out;
+  }
+  async function solve(kind,colors,progress=()=>{}){
+    if(!['pyr','skew'].includes(kind))throw Error('Chưa hỗ trợ nhập màu cho hình này.');
+    const model=ShapeLab.model(kind),goal=model.cells.map(c=>c.face),count=model.markers.length===4&&kind==='pyr'?4:6;
+    if(colors.length!==goal.length||colors.some(c=>!Number.isInteger(c)||c<0||c>=count))
+      throw Error('Hãy tô đủ các ô bằng màu trong bảng.');
+    const perFace=goal.length/count;
+    for(let c=0;c<count;c++)if(colors.filter(x=>x===c).length!==perFace)
+      throw Error('Mỗi màu cần đúng '+perFace+' ô. Hãy kiểm tra lại.');
+    const tips=kind==='pyr',mainIds=tips?model.labels.filter(id=>id===id.toUpperCase()):model.labels;
+    const encode=a=>a.map((c,i)=>tips&&model.cells[i].type==='tip'?'?':String.fromCharCode(65+c)).join('');
+    const start=encode(goal),target=encode(colors),moves=[];
+    for(const id of mainIds)for(const dir of [1,-1]){
+      const map=model.axes[id].map,pull=Array(map.length);
+      for(let i=0;i<map.length;i++){
+        if(dir>0)pull[map[i]]=i;else pull[i]=map[i];
+      }
+      moves.push({id,dir,pull});
+    }
+    const step=(s,pull)=>{let out='';for(let i=0;i<pull.length;i++)out+=s[pull[i]];return out};
+    const trace=(map,key)=>{
+      const out=[];let entry=map.get(key);
+      while(entry&&entry.prev!==null){out.push(entry.move);entry=map.get(entry.prev)}
+      return out.reverse();
+    };
+    const root=s=>({seen:new Map([[s,{prev:null}]]),front:[s]});
+    let a=root(start),b=root(target),path=start===target?[]:null,visited=2,work=0;
+    while(path===null&&a.front.length&&b.front.length){
+      const side=a.front.length<=b.front.length?a:b,other=side===a?b:a,next=[];
+      for(const s of side.front){
+        const last=side.seen.get(s).move?.id;
+        for(const m of moves){
+          if(m.id===last)continue;
+          const ns=step(s,m.pull);if(side.seen.has(ns))continue;
+          side.seen.set(ns,{prev:s,move:{id:m.id,dir:m.dir}});visited++;
+          if(other.seen.has(ns)){
+            path=trace(b.seen,ns).concat(trace(a.seen,ns).reverse().map(invert));break;
+          }
+          next.push(ns);
+        }
+        if(path!==null)break;
+        if(++work%2048===0){
+          progress('Đang tìm lời giải · '+visited+' trạng thái');
+          await new Promise(r=>setTimeout(r,0));
+        }
+        if(visited>700000)throw Error('Chưa tìm được lời giải trong giới hạn tìm kiếm. Hãy kiểm tra màu và hướng cầm.');
+      }
+      side.front=next;
+    }
+    if(path===null)throw Error('Trạng thái này không khớp với các nước xoay hợp lệ. Hãy kiểm tra màu và hướng cầm.');
+    let out=colors.slice();for(const m of path)out=move(kind,out,m);
+    if(tips)for(const id of model.labels.filter(id=>id===id.toLowerCase())){
+      const indices=model.cells.map((c,i)=>c.type==='tip'?i:-1).filter(i=>i>=0);
+      const mismatch=a=>indices.reduce((n,i)=>n+(a[i]!==goal[i]),0);
+      const plus=move(kind,out,{id,dir:1}),minus=move(kind,out,{id,dir:-1});
+      if(mismatch(plus)<mismatch(out)&&mismatch(plus)<=mismatch(minus)){out=plus;path.push({id,dir:1})}
+      else if(mismatch(minus)<mismatch(out)){out=minus;path.push({id,dir:-1})}
+    }
+    if(out.some((c,i)=>c!==goal[i]))throw Error('Màu các mảnh chưa khớp. Hãy kiểm tra lại các mặt.');
+    return path;
+  }
+  return {solve,move};
+})();
+
+// Practice activities and direct interaction with the 3D cube.
+const RubikPractice=(()=>{
+  if(typeof document==='undefined')return;
+  const W=()=>RubikWorkspace,el=id=>document.getElementById(id);
+  const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('rubikStudio.'+key))??fallback}catch{return fallback}};
+  const put=(key,value)=>{try{localStorage.setItem('rubikStudio.'+key,JSON.stringify(value));return true}catch{return false}};
+  const fmt=t=>{const c=Math.max(0,Math.floor(t/10)),s=Math.floor(c/100);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(c%100).padStart(2,'0')};
+  const uniform=(st,n)=>[...FACES].every((_,i)=>st.slice(i*n*n,(i+1)*n*n).every(c=>c===st[i*n*n]));
+  const inverse=m=>({...m,n:m.n===2?2:-m.n});
+  const signature=seq=>seq.map(lab).join(' ');
+  let pane='free',gesture='view',tracked=null,down=null,hintMove=null,hintBusy=false;
+  let race=null,raceSeq=[],raceN=3,raceTick=0;
+  let recording=null,tape=get('tape',null),position=0,playing=false,playToken=0;
+  let find=null,guide=null,quizIndex=0,quizScore=0,quizAnswered=false;
+  let sound=false,audioContext=null;
+  const palettes={
+    classic:{W:'#f4f4f4',Y:'#ffe21a',R:'#ff69b4',O:'#ff8f1f',G:'#4ed02a',B:'#2f95e8'},
+    pastel:{W:'#f5e8e2',Y:'#f6dd86',R:'#ee91a5',O:'#e9a675',G:'#87c7a0',B:'#87afe4'},
+    bright:{W:'#ffffff',Y:'#ffdc00',R:'#f02e48',O:'#ff7300',G:'#00b64f',B:'#0069ef'}
+  };
+  const validTape=t=>t&&Number.isInteger(t.n)&&t.n>=2&&t.n<=9&&Array.isArray(t.base)&&t.base.length===6*t.n*t.n&&Array.isArray(t.moves)&&t.moves.length<10000;
+  if(!validTape(tape))tape=null;
+  const data=()=>{const d=get('practice',{results:[],quizzes:[]});return {results:Array.isArray(d.results)?d.results:[],quizzes:Array.isArray(d.quizzes)?d.quizzes:[]}};
+  const save=d=>put('practice',{results:d.results.slice(-200),quizzes:d.quizzes.slice(-100)});
+  const size=()=>+el('trainSize').value;
+  const training=()=>W().mode()==='train';
+  const cubeScene=()=>['sim','train'].includes(W().mode())&&/^c[2-9]$/.test(W().kind());
+  const ready=()=>training()&&!W().locked()&&!playing&&!hintBusy;
+  function setGesture(g){
+    gesture=g;document.querySelectorAll('[data-gesture]').forEach(b=>{
+      b.classList.toggle('on',b.dataset.gesture===g);b.setAttribute('aria-pressed',String(b.dataset.gesture===g));
+    });
+    el('scene').dataset.gesture=g;
+  }
+  function clearTrack(){
+    if(tracked)tracked.el.classList.remove('tracked');tracked=null;
+    el('trackText').textContent='Chưa chọn mảnh.';
+  }
+  function stickerInfo(target){
+    const face=target?.closest?.('.f'),c=face&&cubies.find(x=>x.el===face.parentElement);
+    if(!c||!face.style.background)return null;
+    const i=[...c.el.children].indexOf(face),normal=rd(ap(c.M,NK[i][1]));
+    const n=W().size(),idx=allS(n).findIndex(s=>key(s.p,s.n)===key(c.p,normal));
+    return idx<0?null:{c,face,normal,idx};
+  }
+  function trackSticker(s){
+    clearTrack();tracked=s.c;tracked.el.classList.add('tracked');
+    const color=W().state()[s.idx];
+    el('trackText').textContent='Đang theo dõi mảnh có ô '+(NM[color]||'màu')+'.';
+  }
+  function markIndices(indices){
+    const n=W().size(),S=allS(n),want=new Set(indices.map(i=>key(S[i].p,S[i].n)));
+    for(const c of cubies)for(let j=0;j<NK.length;j++){
+      const normal=rd(ap(c.M,NK[j][1]));
+      if(want.has(key(c.p,normal)))c.el.children[j].classList.add('found-sticker');
+    }
+  }
+  function findAnswer(s){
+    if(!find||find.done)return;
+    find.attempts++;
+    if(find.indices.includes(s.idx)){
+      find.done=true;markIndices(find.indices);
+      el('findText').textContent='Đúng rồi! Bạn đã tìm thấy ô bị đổi sau '+find.attempts+' lần thử.';
+    }else{
+      s.face.classList.add('wrong-sticker');
+      el('findText').textContent='Chưa đúng. Hãy nhìn màu của các ô khác trên cùng mặt.';
+      if(find.attempts>=3){markIndices(find.indices);find.done=true;el('findText').textContent='Đây là hai ô đã đổi chỗ. Tạo câu mới để thử tiếp.'}
+    }
+  }
+  function refreshLayers(){
+    const n=W().size(),select=el('quickLayer');if(+select.dataset.n===n)return;
+    select.replaceChildren();for(let l=1;l<=Math.ceil(n/2);l++)select.add(new Option(l===1?'Mặt ngoài':'Riêng lớp thứ '+l,String(l)));
+    select.dataset.n=String(n);
+  }
+  function projected(p,mat){
+    const q=new DOMPoint(p[0],p[1],p[2]).matrixTransform(mat),k=1200/(1200-q.z);
+    return [q.x*k,q.y*k];
+  }
+  function swipeMove(s,dx,dy){
+    const mat=new DOMMatrix(getComputedStyle(el('world')).transform);
+    const p=s.c.p.map((v,i)=>(v+s.normal[i])*E/2);
+    let choice=null,score=0,sign=1;
+    for(const a of ['x','y','z']){
+      if(s.normal[AI[a]])continue;
+      const p1=projected(ap(rm(a,.08),p),mat),p2=projected(ap(rm(a,-.08),p),mat);
+      const vx=p1[0]-p2[0],vy=p1[1]-p2[1],len=Math.hypot(vx,vy);
+      if(len<.001)continue;
+      const dot=(vx*dx+vy*dy)/len;
+      if(Math.abs(dot)>score){score=Math.abs(dot);choice=a;sign=Math.sign(dot)}
+    }
+    if(!choice||score<5)return null;
+    const v=s.c.p[AI[choice]],positive={x:'R',y:'D',z:'F'},negative={x:'L',y:'U',z:'B'};
+    const f=v>=0?positive[choice]:negative[choice],l=(W().size()-1-Math.abs(v))/2+1;
+    return {f,n:FM[f][1]*sign,l};
+  }
+  function wireScene(){
+    const scene=el('scene');
+    scene.insertAdjacentHTML('afterend','<div id="interactionBar" hidden><div class="gesture-tabs" aria-label="Cách thao tác"><button data-gesture="turn">Kéo để xoay lớp</button><button data-gesture="view">Góc nhìn</button><button data-gesture="track">Theo dõi mảnh</button></div><p id="trackText" class="note" role="status">Chưa chọn mảnh.</p><details id="quickMoves" class="inline-help"><summary>Xoay bằng nút</summary><div class="quick-faces" aria-label="Mặt xoay"><button data-face="U">U</button><button data-face="R" class="on">R</button><button data-face="F">F</button><button data-face="D">D</button><button data-face="L">L</button><button data-face="B">B</button></div><label for="quickLayer">Lớp xoay</label><select id="quickLayer"></select><label for="quickDir">Hướng xoay</label><select id="quickDir"><option value="1">Thuận 90°</option><option value="-1">Ngược 90°</option><option value="2">Nửa vòng 180°</option></select><button id="quickTurn" class="p full">Xoay mặt đã chọn</button></details></div>');
+    let face='R';
+    document.querySelectorAll('[data-face]').forEach(b=>b.onclick=()=>{
+      face=b.dataset.face;document.querySelectorAll('[data-face]').forEach(x=>x.classList.toggle('on',x===b));
+    });
+    el('quickTurn').onclick=()=>{
+      const m={f:face,n:+el('quickDir').value,l:+el('quickLayer').value};W().move(m);
+    };
+    window.addEventListener('rubik-restore',refreshLayers);
+    document.querySelectorAll('[data-gesture]').forEach(b=>b.onclick=()=>{
+      if(W().locked()||playing)return;setGesture(b.dataset.gesture);
+      if(gesture==='track')el('trackText').textContent=tracked?'Đang theo dõi mảnh đã chọn.':'Chạm một ô trên mảnh cần theo dõi.';
+      else el('trackText').textContent=gesture==='turn'?'Kéo một ô theo hướng muốn xoay. Kéo nền để đổi góc nhìn.':'Kéo để đổi góc nhìn.';
+    });
+    scene.addEventListener('pointerdown',e=>{
+      if(!cubeScene()||W().locked()||playing||e.button!==0)return;
+      const s=stickerInfo(e.target);if(!s)return;
+      down={s,x:e.clientX,y:e.clientY,id:e.pointerId,gesture};
+      if(training()&&pane==='find'||gesture==='track')return;
+      if(gesture==='turn'){
+        e.preventDefault();e.stopImmediatePropagation();scene.setPointerCapture(e.pointerId);
+      }
+    },true);
+    scene.addEventListener('pointerup',e=>{
+      if(!down||down.id!==e.pointerId)return;
+      const d=down;down=null;const dx=e.clientX-d.x,dy=e.clientY-d.y,dist=Math.hypot(dx,dy);
+      if(training()&&pane==='find'){if(dist<9)findAnswer(d.s);return}
+      if(d.gesture==='track'){if(dist<9)trackSticker(d.s);return}
+      if(d.gesture==='turn'){
+        e.preventDefault();e.stopImmediatePropagation();
+        if(dist>=12){const m=swipeMove(d.s,dx,dy);if(m)W().move(m)}
+      }
+    },true);
+    scene.addEventListener('pointercancel',()=>{down=null},true);
+    window.addEventListener('rubik-restore',()=>{clearTrack();down=null});
+  }
+  function showBar(){
+    const visible=cubeScene()&&(!training()||!['quiz','stats'].includes(pane));
+    el('interactionBar').hidden=!visible;
+    el('interactionBar').querySelector('.gesture-tabs').hidden=training()&&pane==='find';
+    el('trackText').hidden=training()&&pane==='find';
+    el('quickMoves').hidden=!training()||pane==='find';
+    if(training())refreshLayers();
+  }
+  function stopRace(){
+    if(raceTick)clearInterval(raceTick);raceTick=0;race=null;
+    if(el('raceStop')){el('raceStop').disabled=true;el('raceStart').disabled=false;el('raceNew').disabled=false}
+  }
+  function newScramble(n){
+    const seq=[];let last='';
+    for(let i=0;i<(n===2?11:Math.max(20,3*n));i++){
+      let f;do{f=FACES[Math.random()*6|0]}while(f===last);
+      seq.push({f,n:[1,-1,2][Math.random()*3|0],l:1+Math.floor(Math.random()*Math.floor(n/2))});last=f;
+    }return seq;
+  }
+  function bestFor(n,seq){
+    const sig=signature(seq);
+    return data().results.filter(r=>r.n===n&&r.signature===sig&&Number.isFinite(r.time)).sort((a,b)=>a.time-b.time)[0]||null;
+  }
+  function chooseRace(fresh=false){
+    stopRace();raceN=size();
+    const old=data().results.filter(r=>r.n===raceN&&Array.isArray(r.scramble)).at(-1);
+    raceSeq=!fresh&&old?old.scramble.map(m=>({...m})):newScramble(raceN);
+    W().loadMoves(raceN,raceSeq);
+    el('raceText').textContent='Sẵn sàng · '+raceN+'×'+raceN;
+    el('raceSequence').textContent=signature(raceSeq);
+    const best=bestFor(raceN,raceSeq);
+    el('raceGhostText').textContent=best?'Kỷ lục cho chuỗi này · '+fmt(best.time):'Chưa có kỷ lục cho chuỗi này.';
+    el('raceYou').style.width=el('raceGhost').style.width='0%';
+  }
+  function raceUpdate(){
+    if(!race)return;
+    const t=performance.now()-race.start,best=race.best;
+    const ghost=best&&Array.isArray(best.events)?best.events.filter(e=>e.t<=t).length:0;
+    const target=best?.events?.length||0;
+    el('raceText').textContent=fmt(t)+' · '+race.events.length+' nước';
+    el('raceGhostText').textContent=best?'Kỷ lục '+fmt(best.time)+' · Đối thủ '+ghost+'/'+target+' nước':'Lượt đầu · Chưa có đối thủ.';
+    el('raceYou').style.width=(target?Math.min(100,100*race.events.length/target):0)+'%';
+    el('raceGhost').style.width=(target?Math.min(100,100*ghost/target):0)+'%';
+  }
+  function startRace(){
+    if(!ready())return;if(!raceSeq.length||raceN!==size())chooseRace();
+    if(!W().loadMoves(raceN,raceSeq))return;
+    race={start:performance.now(),events:[],best:bestFor(raceN,raceSeq)};
+    el('raceStart').disabled=true;el('raceStop').disabled=false;el('raceNew').disabled=true;
+    raceUpdate();raceTick=setInterval(raceUpdate,80);
+  }
+  function finishRace(){
+    const t=performance.now()-race.start,entry={n:raceN,time:Math.round(t),date:new Date().toISOString(),moves:race.events.length,
+      scramble:raceSeq.map(m=>({...m})),signature:signature(raceSeq),events:race.events.slice()};
+    const previous=race.best,d=data();d.results.push(entry);const saved=save(d);
+    stopRace();el('raceText').textContent='Hoàn thành · '+fmt(entry.time)+(previous&&entry.time<previous.time?' · Kỷ lục mới!':'')+(saved?'':' · Không lưu được trên trình duyệt.');
+    el('raceYou').style.width='100%';el('raceGhost').style.width=previous?'100%':'0%';
+    const best=bestFor(raceN,raceSeq);el('raceGhostText').textContent=best?'Kỷ lục cho chuỗi này · '+fmt(best.time):'Đã hoàn thành.';
+  }
+  function stopPlayback(){playing=false;playToken++;updateTape()}
+  function updateTape(){
+    const have=validTape(tape),len=have?tape.moves.length:0,rec=!!recording;
+    el('recStart').disabled=rec||playing;el('recStop').disabled=!rec;
+    el('recPlay').disabled=!len||rec||playing;el('recPause').disabled=!playing;
+    el('recStep').disabled=!len||rec||playing||position>=len;
+    el('recSeek').disabled=!len||rec||playing;el('recSeek').max=len;el('recSeek').value=position;
+    if(rec)el('recText').textContent='Đang ghi · '+recording.moves.length+' nước';
+    else if(have)el('recText').textContent='Vị trí '+position+'/'+len+' · '+tape.n+'×'+tape.n;
+    else el('recText').textContent='Chưa có bản ghi.';
+  }
+  function seekTape(k){
+    if(!validTape(tape)||W().locked()||!training())return false;
+    k=Math.max(0,Math.min(tape.moves.length,k));let st=tape.base.slice();
+    for(let i=0;i<k;i++)st=applyMv(tape.n,st,tape.moves[i]);
+    if(!W().restore(tape.n,st,tape.moves.slice(0,k)))return false;
+    el('trainSize').value=String(tape.n);position=k;updateTape();return true;
+  }
+  async function tapeNext(){
+    if(!validTape(tape)||position>=tape.moves.length||W().locked())return false;
+    const ok=await W().move(tape.moves[position],'replay');if(ok){position++;updateTape()}return ok;
+  }
+  async function playTape(){
+    if(!ready()||!validTape(tape))return;
+    if(position>=tape.moves.length&&!seekTape(0))return;
+    playing=true;const token=++playToken;updateTape();
+    try{while(playing&&token===playToken&&position<tape.moves.length){if(!await tapeNext())break}}
+    finally{if(token===playToken){playing=false;updateTape()}}
+  }
+  function startFind(){
+    if(!ready())return;const n=size(),st=W().solved(n),cells=n*n;
+    const choices=[...st.keys()].filter(i=>n%2===0||i%cells!==Math.floor(cells/2));
+    const visible=choices.filter(i=>'URF'.includes(FACES[Math.floor(i/cells)]));
+    const a=visible[Math.random()*visible.length|0],other=choices.filter(i=>st[i]!==st[a]);
+    const b=other[Math.random()*other.length|0];[st[a],st[b]]=[st[b],st[a]];
+    if(!W().restore(n,st))return;W().view();find={indices:[a,b],attempts:0,done:false};
+    el('findText').textContent='Chạm một trong hai ô đã đổi chỗ. Kéo nền để xem mặt khuất.';
+  }
+  const guideSeq=()=>parse('R U R′ U′ R U R′ U′');
+  const sameMove=(a,b)=>a.f===b.f&&(a.l||1)===(b.l||1)&&(a.w||1)===(b.w||1)&&a.n===b.n;
+  function guidePrompt(){
+    if(!guide)return;
+    const m=guide.seq[guide.i];
+    el('guideText').textContent=m?'Nước '+(guide.i+1)+'/'+guide.seq.length+' · '+lab(m)+' · '+desc(m):'Hoàn thành bài tập!';
+  }
+  function startGuide(){
+    if(!ready())return;const n=size();if(!W().restore(n,W().solved(n)))return;
+    guide={seq:guideSeq(),i:0};guidePrompt();
+  }
+  const questions=[
+    ['Ký hiệu R chỉ mặt nào?',['Mặt phải','Mặt trên','Mặt sau'],0,'R là mặt phải khi giữ khối theo hướng đã chọn.'],
+    ['Dấu ′ sau một chữ có nghĩa gì?',['Xoay 180°','Xoay ngược chiều kim đồng hồ','Xoay cả khối'],1,'R′ là một phần tư vòng ngược chiều khi nhìn thẳng vào mặt phải.'],
+    ['R2 là bao nhiêu độ?',['45°','90°','180°'],2,'Số 2 chỉ hai phần tư vòng, tức nửa vòng.'],
+    ['Một mảnh góc của khối lập phương có mấy màu?',['Một','Hai','Ba'],2,'Góc nằm trên ba mặt của khối.'],
+    ['Một mảnh cạnh của 3×3 có mấy màu?',['Một','Hai','Ba'],1,'Mảnh cạnh nằm giữa hai mặt.'],
+    ['Trên 4×4, bước nào thường làm trước khi giải như 3×3?',['Ghép tâm và cạnh','Chỉ xoay góc','Tháo các mảnh'],0,'Ghép tâm và cạnh giúp xem mỗi dải cạnh như một cạnh của 3×3.'],
+    ['Ký hiệu 2R chỉ điều gì?',['Xoay mặt phải hai lần','Xoay riêng lớp thứ hai từ bên phải','Xoay hai mặt đối diện'],1,'Số đứng trước R đếm lớp từ phía phải.'],
+    ['Mỗi lần xoay một mặt Megaminx là bao nhiêu độ?',['72°','90°','120°'],0,'Mỗi mặt ngũ giác chia một vòng thành năm phần.'],
+    ['Mỗi lần xoay một lớp lớn của Pyraminx là bao nhiêu độ?',['72°','120°','180°'],1,'Một phần ba vòng là 120°.'],
+    ['Skewb xoay quanh trục đi qua đâu?',['Hai góc đối diện','Tâm hai mặt vuông','Hai cạnh liền nhau'],0,'Các trục của Skewb đi qua các góc đối diện.']
+  ];
+  function renderQuiz(){
+    const area=el('quizArea');area.replaceChildren();
+    if(quizIndex>=questions.length){
+      const p=document.createElement('p');p.textContent='Kết quả · '+quizScore+'/'+questions.length+' câu đúng.';area.append(p);
+      const b=document.createElement('button');b.textContent='Làm lại';b.className='p';b.onclick=startQuiz;area.append(b);return;
+    }
+    const [q,answers,correct,explain]=questions[quizIndex];
+    const h=document.createElement('p');h.textContent='Câu '+(quizIndex+1)+'/'+questions.length+' · '+q;area.append(h);
+    const list=document.createElement('div');list.className='quiz-options';area.append(list);
+    const msg=document.createElement('p');msg.setAttribute('role','status');area.append(msg);
+    const next=document.createElement('button');next.textContent=quizIndex===questions.length-1?'Xem kết quả':'Câu tiếp';next.hidden=true;next.className='p';
+    next.onclick=()=>{
+      quizIndex++;quizAnswered=false;
+      if(quizIndex===questions.length){const d=data();d.quizzes.push({score:quizScore,total:questions.length,date:new Date().toISOString()});save(d)}
+      renderQuiz();
+    };
+    answers.forEach((a,i)=>{
+      const b=document.createElement('button');b.textContent=a;b.onclick=()=>{
+        if(quizAnswered)return;quizAnswered=true;if(i===correct)quizScore++;
+        for(const x of list.children)x.disabled=true;
+        b.classList.add(i===correct?'answer-good':'answer-bad');
+        list.children[correct].classList.add('answer-good');
+        msg.textContent=(i===correct?'Đúng. ':'Chưa đúng. ')+explain;next.hidden=false;
+      };list.append(b);
+    });area.append(next);
+  }
+  function startQuiz(){quizIndex=0;quizScore=0;quizAnswered=false;renderQuiz()}
+  function renderStats(){
+    const d=data(),n=size(),rows=d.results.filter(r=>r.n===n&&Number.isFinite(r.time)),area=el('statsArea');
+    area.replaceChildren();
+    const p=document.createElement('p'),best=rows.length?Math.min(...rows.map(r=>r.time)):null;
+    p.textContent=n+'×'+n+' · '+rows.length+' lượt hoàn thành'+(best===null?'':' · Tốt nhất '+fmt(best));area.append(p);
+    const recent=rows.slice(-12);
+    if(recent.length){
+      const max=Math.max(...recent.map(r=>r.time),1),ns='http://www.w3.org/2000/svg';
+      const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 130');
+      svg.setAttribute('role','img');svg.setAttribute('aria-label','Thời gian của '+recent.length+' lượt gần nhất');
+      recent.forEach((r,i)=>{
+        const width=280/recent.length,x=20+i*width,height=100*r.time/max;
+        const bar=document.createElementNS(ns,'rect');
+        for(const [k,v] of Object.entries({x:x+3,y:110-height,width:Math.max(4,width-6),height,rx:3,fill:'var(--acc)'}))bar.setAttribute(k,String(v));
+        const title=document.createElementNS(ns,'title');title.textContent='Lượt '+(i+1)+' · '+fmt(r.time);bar.append(title);svg.append(bar);
+      });area.append(svg);
+      const list=document.createElement('ol');for(const r of recent){const li=document.createElement('li');li.textContent=fmt(r.time)+' · '+r.moves+' nước';list.append(li)}area.append(list);
+    }else{
+      const note=document.createElement('p');note.textContent='Hoàn thành một lượt Đua thành tích để có biểu đồ.';area.append(note);
+    }
+    const q=document.createElement('p'),last=d.quizzes.at(-1);
+    q.textContent='Câu hỏi · '+d.quizzes.length+' lượt'+(last?' · Gần nhất '+last.score+'/'+last.total:'');area.append(q);
+  }
+  function applySkin(){
+    const style=el('skinStyle').value,palette=el('skinPalette').value;
+    document.documentElement.dataset.rubikSkin=style;
+    Object.assign(CL,palettes[palette]||palettes.classic);
+    sound=el('soundOn').checked;
+    put('appearance',{style,palette,sound});
+    if(training())W().redraw();
+  }
+  function loadSkin(){
+    const p=get('appearance',{}),style=['gloss','matte','outline'].includes(p.style)?p.style:'gloss';
+    const palette=Object.hasOwn(palettes,p.palette)?p.palette:'classic';
+    el('skinStyle').value=style;el('skinPalette').value=palette;el('soundOn').checked=p.sound===true;
+    document.documentElement.dataset.rubikSkin=style;Object.assign(CL,palettes[palette]);sound=p.sound===true;
+  }
+  function playSound(){
+    if(!sound)return;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      audioContext||=new AC();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+      const t=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(430,t);o.frequency.exponentialRampToValueAtTime(190,t+.045);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.055);
+      o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+.06);
+    }catch{}
+  }
+  function finishRecording(){
+    if(!recording)return;
+    tape={n:recording.n,base:recording.base,moves:recording.moves};recording=null;position=tape.moves.length;
+    const saved=put('tape',tape);updateTape();
+    if(!saved)el('recText').textContent+=' · Chỉ giữ trong phiên này.';
+  }
+  function activate(next){
+    if(!training()||W().locked())return;
+    if(recording)finishRecording();stopPlayback();stopRace();find=null;guide=null;hintMove=null;
+    pane=next;document.querySelectorAll('[data-train]').forEach(b=>{
+      b.classList.toggle('on',b.dataset.train===pane);b.setAttribute('aria-pressed',String(b.dataset.train===pane));
+    });
+    document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==pane);
+    el('res').hidden=['quiz','stats'].includes(pane);el('hintDo').hidden=true;el('hintText').textContent='';
+    if(!['quiz','stats'].includes(pane)){
+      if(pane==='race')chooseRace();
+      else if(pane==='record'&&validTape(tape)){
+        position=0;seekTape(0);
+      }else W().restore(size(),W().solved(size()));
+    }
+    if(pane==='find')el('findText').textContent='Bấm Tạo câu mới để bắt đầu.';
+    if(pane==='guide')el('guideText').textContent='Bấm Bắt đầu bài tập.';
+    if(pane==='quiz')startQuiz();
+    if(pane==='stats')renderStats();
+    if(pane==='record')updateTape();
+    setGesture(pane==='find'?'view':'turn');
+    el('trackText').textContent=pane==='find'?'Chạm ô để trả lời. Kéo để đổi góc nhìn.':'Kéo một ô để xoay lớp. Kéo nền để đổi góc nhìn.';
+    showBar();
+  }
+  async function requestHint(){
+    if(!ready()||pane!=='free')return;
+    const before=W().state().join(''),n=W().size();hintBusy=true;el('hintBtn').disabled=true;
+    el('hintText').textContent='Đang tìm nước gợi ý…';el('hintDo').hidden=true;
+    try{
+      await new Promise(r=>setTimeout(r,25));const seq=await W().hint();
+      if(!training()||pane!=='free'||W().size()!==n||W().state().join('')!==before)return;
+      hintMove=seq[0]||null;
+      el('hintText').textContent=hintMove?'Gợi ý '+lab(hintMove)+' · '+desc(hintMove):'Khối đã giải.';
+      el('hintDo').hidden=!hintMove;
+    }catch(e){if(training()&&pane==='free')el('hintText').textContent=e.message||'Chưa tìm được gợi ý cho trạng thái này.'}
+    finally{hintBusy=false;el('hintBtn').disabled=false}
+  }
+  function init(){
+    wireScene();loadSkin();updateTape();
+    window.addEventListener('rubik-mode',e=>{
+      if(e.detail==='train'){activate('free');return}
+      if(recording)finishRecording();stopPlayback();stopRace();find=null;guide=null;hintMove=null;
+      setGesture('view');el('trackText').textContent='Kéo để đổi góc nhìn.';showBar();
+    });
+    el('simType').addEventListener('change',()=>{setGesture('view');showBar()});
+    document.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{if(ready())activate(b.dataset.train)});
+    el('trainSize').onchange=()=>{if(ready())activate(pane);else el('trainSize').value=String(W().size())};
+    el('hintBtn').onclick=requestHint;
+    el('freeShuffle').onclick=()=>{if(ready())W().loadMoves(size(),newScramble(size()))};
+    el('freeReset').onclick=()=>{if(ready())W().restore(size(),W().solved(size()))};
+    el('hintDo').onclick=async()=>{if(ready()&&hintMove){const m=hintMove;hintMove=null;el('hintDo').hidden=true;await W().move(m,'hint')}};
+    el('raceStart').onclick=startRace;el('raceNew').onclick=()=>{if(ready())chooseRace(true)};
+    el('raceStop').onclick=()=>{stopRace();el('raceText').textContent='Đã dừng lượt đua.'};
+    el('recStart').onclick=()=>{
+      if(!ready())return;recording={n:W().size(),base:W().state(),moves:[]};position=0;updateTape();
+    };
+    el('recStop').onclick=finishRecording;el('recPlay').onclick=playTape;el('recPause').onclick=stopPlayback;
+    el('recStep').onclick=async()=>{if(ready())await tapeNext()};
+    el('recSeek').onchange=e=>{if(!playing&&!recording)seekTape(+e.target.value)};
+    el('findStart').onclick=startFind;el('guideStart').onclick=startGuide;
+    for(const id of ['skinStyle','skinPalette','soundOn'])el(id).onchange=()=>{if(!W().locked())applySkin()};
+    el('skinReset').onclick=()=>{
+      if(W().locked())return;el('skinStyle').value='gloss';el('skinPalette').value='classic';el('soundOn').checked=false;applySkin();
+    };
+    window.addEventListener('rubik-before-move',e=>{
+      if(!training()||e.detail.source!=='manual')return;
+      if(hintBusy||playing||['find','quiz','stats'].includes(pane)||pane==='race'&&!race){e.preventDefault();return}
+      if(pane==='guide'){
+        if(!guide||!guide.seq[guide.i]){e.preventDefault();return}
+        if(!sameMove(e.detail.move,guide.seq[guide.i])){
+          e.preventDefault();el('guideText').textContent='Nước này chưa đúng. Thử '+lab(guide.seq[guide.i])+' nhé.';return;
+        }
+      }
+    });
+    window.addEventListener('rubik-move',e=>{
+      const {move,source,state,size:n}=e.detail;
+      if(!training())return;
+      hintMove=null;el('hintDo').hidden=true;
+      if(pane==='free')el('hintText').textContent='';
+      if(recording&&source==='manual'){recording.moves.push(move);updateTape()}
+      if(pane==='guide'&&guide&&source==='manual'){guide.i++;guidePrompt()}
+      if(pane==='race'&&race&&source==='manual'){
+        race.events.push({t:performance.now()-race.start,move});
+        if(uniform(state,n))finishRace();else raceUpdate();
+      }
+    });
+    window.addEventListener('rubik-turn-sound',playSound);window.addEventListener('rubik-shape-move',playSound);
+    document.addEventListener('pointerdown',()=>{if(sound&&audioContext?.state==='suspended')audioContext.resume().catch(()=>{})},{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  return {};
+})();
+
+// Larger, face-by-face color entry for big cubes.
+const RubikFaceEditor=(()=>{
+  if(typeof document==='undefined')return;
+  const el=id=>document.getElementById(id),order=['F','R','B','L','U','D'],colors=[...'WYROGB'];
+  let face='F',tool='brush',zoom=false,history=[],bad=[],lastN=0,writing=false,stroke=null;
+  let bitmap=null,photoFace='',crop=null,photoDrag=false,photoLayout=null;
+  const active=()=>N>=4&&RubikWorkspace.mode()==='solve';
+  const snap=()=>({n:N,face,grid:Object.fromEntries(order.map(f=>[f,g[f].map(row=>row.slice())]))});
+  const blanks=f=>g[f].reduce((n,row)=>n+row.filter(c=>!c).length,0);
+  function totals(){
+    const count=Object.fromEntries(colors.map(c=>[c,0]));let empty=0;
+    for(const f of order)for(const row of g[f])for(const c of row){if(c)count[c]++;else empty++}
+    return {count,empty};
+  }
+  function forcedColor(){
+    const {count,empty}=totals();if(!empty)return '';
+    const missing=colors.filter(c=>count[c]<N*N);
+    return missing.length===1&&count[missing[0]]+empty===N*N&&colors.every(c=>count[c]<=N*N)?missing[0]:'';
+  }
+  function firstIncomplete(except=''){
+    const i=order.indexOf(face);
+    for(let j=1;j<=order.length;j++){const f=order[(i+j)%order.length];if(f!==except&&blanks(f))return f}
+    return '';
+  }
+  function index(f,r,c){return [...FACES].indexOf(f)*N*N+r*N+c}
+  function cellLabel(r,c,v){return FN[face]+', hàng '+(r+1)+', cột '+(c+1)+', '+(v?NM[v]:'trống')}
+  function paintButton(b,r,c){
+    const v=g[face][r][c];b.style.background=v?CL[v]:'var(--stage)';
+    b.classList.toggle('empty',!v);b.classList.toggle('bad',bad.includes(index(face,r,c)));
+    b.setAttribute('aria-label',cellLabel(r,c,v));b.title=cellLabel(r,c,v);
+  }
+  function renderGrid(){
+    const grid=el('faceGrid');grid.style.setProperty('--face-n',N);grid.replaceChildren();
+    const frag=document.createDocumentFragment();
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      const b=document.createElement('button');b.type='button';b.dataset.cell=r+','+c;
+      paintButton(b,r,c);frag.append(b);
+    }
+    grid.append(frag);
+  }
+  function renderSummary(){
+    const {count,empty}=totals(),tabs=el('faceTabs');
+    tabs.replaceChildren();
+    for(const f of order){
+      const b=document.createElement('button'),remaining=blanks(f);
+      b.type='button';b.className=f===face?'on':'';b.setAttribute('aria-pressed',String(f===face));
+      const name=document.createElement('strong'),sub=document.createElement('small');
+      name.textContent=FN[f];sub.textContent=(N*N-remaining)+'/'+(N*N);
+      b.append(name,sub);b.classList.toggle('has-error',bad.some(i=>Math.floor(i/(N*N))===[...FACES].indexOf(f)));
+      b.onclick=()=>selectFace(f);tabs.append(b);
+    }
+    el('faceTitle').textContent='Mặt '+FN[face];el('faceCount').textContent=(N*N-blanks(face))+'/'+(N*N)+' ô';
+    el('faceUndo').disabled=!history.length;el('faceFill').disabled=!blanks(face);
+    const last=forcedColor();el('faceLastColor').disabled=!last;
+    el('faceLastColor').textContent=last?'Điền màu '+NM[last]:'Điền màu cuối';
+    el('faceNext').disabled=!firstIncomplete(face);
+    const t=el('faceTotals');t.replaceChildren();
+    for(const c of colors){
+      const row=document.createElement('div'),dot=document.createElement('i'),text=document.createElement('span');
+      dot.style.background=CL[c];text.textContent=NM[c]+' · '+count[c]+'/'+(N*N);
+      row.className=count[c]>N*N?'over-count':'';row.append(dot,text);t.append(row);
+    }
+    const p=el('faceHelp');
+    p.textContent=(tool==='brush'?'Chạm hoặc kéo để tô. ':tool==='fill'?'Chạm một ô để đổi cả vùng cùng màu liền nhau. ':
+      tool==='erase'?'Chạm hoặc kéo để xóa màu. ':'Kéo để di chuyển vùng nhìn. ')+(empty? 'Còn '+empty+' ô trống.':'Đã tô đủ các ô.');
+  }
+  function render(){
+    el('faceEditor').hidden=!active();
+    if(!active()){el('pal').hidden=false;el('net').hidden=false;closePhoto();return}
+    el('pal').hidden=true;el('net').hidden=true;
+    el('faceSize').value=String(N);
+    el('faceViewport').classList.toggle('zoomed',zoom);
+    el('faceViewport').classList.toggle('pan-mode',tool==='pan');
+    el('faceZoom').textContent=zoom?'Thu vừa màn hình':'Phóng to';
+    el('faceZoom').setAttribute('aria-pressed',String(zoom));
+    document.querySelector('[data-face-tool="pan"]').hidden=!zoom;
+    document.querySelectorAll('[data-face-tool]').forEach(b=>{
+      b.classList.toggle('on',b.dataset.faceTool===tool);b.setAttribute('aria-pressed',String(b.dataset.faceTool===tool));
+    });
+    renderGrid();renderSummary();
+  }
+  function renderPalette(){
+    const box=el('facePalette');box.replaceChildren();
+    colors.forEach((c,i)=>{
+      const b=document.createElement('button'),dot=document.createElement('i'),label=document.createElement('span');
+      b.type='button';b.dataset.color=c;dot.style.background=CL[c];label.textContent=NM[c];b.append(dot,label);
+      b.onclick=()=>chooseColor(c);box.append(b);
+    });updatePalette();
+  }
+  function updatePalette(){
+    el('facePalette').querySelectorAll('button').forEach(b=>{
+      b.classList.toggle('on',b.dataset.color===cur);b.setAttribute('aria-pressed',String(b.dataset.color===cur));
+    });
+  }
+  function chooseColor(c){
+    if(!colors.includes(c))return;
+    $('pal').querySelector('[data-k="'+c+'"]')?.click();
+    if(tool==='erase'||tool==='pan')tool='brush';
+    updatePalette();
+    document.querySelectorAll('[data-face-tool]').forEach(b=>{
+      b.classList.toggle('on',b.dataset.faceTool===tool);b.setAttribute('aria-pressed',String(b.dataset.faceTool===tool));
+    });
+    el('faceViewport').classList.toggle('pan-mode',tool==='pan');renderSummary();
+  }
+  function selectFace(f){
+    if(!order.includes(f))return;
+    if(f!==face)closePhoto();face=f;renderGrid();renderSummary();
+    el('faceViewport').scrollLeft=0;
+  }
+  function publish(before,advance=true){
+    if(!before)return;
+    history.push(before);if(history.length>60)history.shift();bad=[];
+    writing=true;try{net();hl([])}finally{writing=false}
+    if(advance&&el('faceAutoNext').checked&&!blanks(face)){
+      const next=firstIncomplete(face);if(next){selectFace(next);return}
+    }
+    renderGrid();renderSummary();
+  }
+  function change(r,c,value){
+    if(r<0||c<0||r>=N||c>=N||g[face][r][c]===value)return false;
+    g[face][r][c]=value;const b=el('faceGrid').children[r*N+c];if(b)paintButton(b,r,c);return true;
+  }
+  function flood(r,c,value){
+    const from=g[face][r][c];if(from===value)return false;
+    const q=[[r,c]],seen=new Set();let changed=false;
+    while(q.length){
+      const [y,x]=q.pop(),k=y+','+x;
+      if(y<0||x<0||y>=N||x>=N||seen.has(k)||g[face][y][x]!==from)continue;
+      seen.add(k);changed=change(y,x,value)||changed;
+      q.push([y-1,x],[y+1,x],[y,x-1],[y,x+1]);
+    }return changed;
+  }
+  function line(a,b,value){
+    let [y,x]=a,[ty,tx]=b,dx=Math.abs(tx-x),sx=x<tx?1:-1,dy=-Math.abs(ty-y),sy=y<ty?1:-1,err=dx+dy,changed=false;
+    while(true){changed=change(y,x,value)||changed;if(x===tx&&y===ty)break;
+      const e=2*err;if(e>=dy){err+=dy;x+=sx}if(e<=dx){err+=dx;y+=sy}
+    }return changed;
+  }
+  function cellAt(target){
+    const b=target?.closest?.('[data-cell]');return b&&el('faceGrid').contains(b)?b.dataset.cell.split(',').map(Number):null;
+  }
+  function finishStroke(){
+    if(!stroke)return;const s=stroke;stroke=null;if(s.changed)publish(s.before,s.wasIncomplete);
+  }
+  function wireGrid(){
+    const grid=el('faceGrid');
+    grid.addEventListener('pointerdown',e=>{
+      if(!active()||tool==='pan'||e.button!==0)return;
+      const p=cellAt(e.target);if(!p)return;
+      e.preventDefault();grid.setPointerCapture(e.pointerId);
+      const value=tool==='erase'?'':cur;
+      stroke={id:e.pointerId,before:snap(),last:p,value,changed:false,wasIncomplete:!!blanks(face)};
+      stroke.changed=tool==='fill'?flood(...p,value):change(...p,value);
+    });
+    grid.addEventListener('pointermove',e=>{
+      if(!stroke||stroke.id!==e.pointerId||tool==='fill')return;
+      const events=e.getCoalescedEvents?.()||[e],points=events.length?events:[e];
+      for(const p of points){
+        const cell=cellAt(document.elementFromPoint(p.clientX,p.clientY));
+        if(cell){stroke.changed=line(stroke.last,cell,stroke.value)||stroke.changed;stroke.last=cell}
+      }
+    });
+    grid.addEventListener('pointerup',finishStroke);grid.addEventListener('pointercancel',finishStroke);
+    grid.addEventListener('lostpointercapture',finishStroke);
+    grid.addEventListener('click',e=>{
+      if(e.detail!==0||tool==='pan')return;const p=cellAt(e.target);if(!p)return;
+      const before=snap(),was=!!blanks(face),v=tool==='erase'?'':cur;
+      if(tool==='fill'?flood(...p,v):change(...p,v))publish(before,was);
+    });
+    grid.addEventListener('keydown',e=>{
+      const p=cellAt(e.target),d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+      if(!p||!d)return;e.preventDefault();const r=Math.max(0,Math.min(N-1,p[0]+d[0])),c=Math.max(0,Math.min(N-1,p[1]+d[1]));
+      grid.children[r*N+c].focus();
+    });
+  }
+  function closePhoto(){
+    if(bitmap?.close)bitmap.close();
+    bitmap=null;crop=null;photoDrag=false;photoLayout=null;
+    if(el('facePhotoPanel'))el('facePhotoPanel').hidden=true;
+  }
+  function clampCrop(){
+    if(!bitmap||!crop)return;
+    const h=crop.side/2;
+    crop.x=Math.max(h,Math.min(bitmap.width-h,crop.x));
+    crop.y=Math.max(h,Math.min(bitmap.height-h,crop.y));
+  }
+  function drawPhoto(){
+    if(!bitmap||!crop)return;
+    const canvas=el('facePhotoCanvas'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+    const scale=Math.min((w-12)/bitmap.width,(h-12)/bitmap.height);
+    const iw=bitmap.width*scale,ih=bitmap.height*scale,ox=(w-iw)/2,oy=(h-ih)/2;
+    photoLayout={scale,ox,oy};
+    ctx.clearRect(0,0,w,h);ctx.fillStyle='#253044';ctx.fillRect(0,0,w,h);ctx.drawImage(bitmap,ox,oy,iw,ih);
+    const s=crop.side*scale,x=ox+(crop.x-crop.side/2)*scale,y=oy+(crop.y-crop.side/2)*scale;
+    ctx.fillStyle='#10182799';ctx.fillRect(0,0,w,y);ctx.fillRect(0,y+s,w,h-y-s);
+    ctx.fillRect(0,y,x,s);ctx.fillRect(x+s,y,w-x-s,s);
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(x,y,s,s);
+    ctx.strokeStyle='#ffffffb0';ctx.lineWidth=1;
+    for(let i=1;i<N;i++){
+      const d=s*i/N;ctx.beginPath();ctx.moveTo(x+d,y);ctx.lineTo(x+d,y+s);ctx.moveTo(x,y+d);ctx.lineTo(x+s,y+d);ctx.stroke();
+    }
+  }
+  async function openPhoto(file){
+    if(!file)return;closePhoto();const selected=face,n=N;
+    el('faceHelp').textContent='Đang mở ảnh…';
+    try{
+      const image=await createImageBitmap(file);
+      if(!active()||face!==selected||N!==n){image.close();return}
+      bitmap=image;photoFace=selected;
+      const side=Math.min(image.width,image.height)*.7;
+      crop={x:image.width/2,y:image.height/2,side};
+      el('facePhotoSize').value='70';el('facePhotoPanel').hidden=false;
+      drawPhoto();el('facePhotoPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+      el('faceHelp').textContent='Chỉnh khung cho trùng mặt '+FN[face]+', rồi bấm Đọc màu.';
+    }catch{
+      el('faceHelp').textContent='Không mở được ảnh này. Hãy chọn ảnh khác.';
+    }
+  }
+  function moveCrop(e){
+    if(!bitmap||!photoLayout)return;
+    const rect=el('facePhotoCanvas').getBoundingClientRect(),p=photoLayout;
+    crop.x=((e.clientX-rect.left)*420/rect.width-p.ox)/p.scale;
+    crop.y=((e.clientY-rect.top)*320/rect.height-p.oy)/p.scale;
+    clampCrop();drawPhoto();
+  }
+  function readPhoto(){
+    if(!bitmap||!crop||photoFace!==face||!active())return;
+    const canvas=document.createElement('canvas'),unit=28;canvas.width=canvas.height=N*unit;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true}),side=crop.side;
+    ctx.drawImage(bitmap,crop.x-side/2,crop.y-side/2,side,side,0,0,canvas.width,canvas.height);
+    const before=snap(),next=Array.from({length:N},()=>Array(N));
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      const d=ctx.getImageData(c*unit+10,r*unit+10,8,8).data,v=[0,0,0];
+      for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)v[k]+=d[i+k];
+      next[r][c]=cls(v.map(x=>x/(d.length/4)));
+    }
+    g[face]=next;closePhoto();publish(before,false);
+    el('faceHelp').textContent='Đã đọc màu mặt '+FN[face]+'. Hãy xem lại và sửa các ô chưa đúng.';
+  }
+  function wirePhoto(){
+    el('facePhoto').onclick=()=>el('facePhotoInput').click();
+    el('faceCamera').onclick=()=>el('faceCameraInput').click();
+    for(const id of ['facePhotoInput','faceCameraInput'])el(id).onchange=e=>{
+      const f=e.target.files[0];e.target.value='';openPhoto(f);
+    };
+    const canvas=el('facePhotoCanvas');
+    canvas.onpointerdown=e=>{if(!bitmap)return;photoDrag=true;canvas.setPointerCapture(e.pointerId);moveCrop(e)};
+    canvas.onpointermove=e=>{if(photoDrag)moveCrop(e)};
+    canvas.onpointerup=canvas.onpointercancel=()=>{photoDrag=false};
+    el('facePhotoSize').oninput=e=>{
+      if(!bitmap)return;crop.side=Math.min(bitmap.width,bitmap.height)*Number(e.target.value)/100;clampCrop();drawPhoto();
+    };
+    el('facePhotoApply').onclick=readPhoto;el('facePhotoCancel').onclick=()=>{closePhoto();renderSummary()};
+  }
+  function syncExternal(){
+    if(writing)return;
+    history=[];bad=[];stroke=null;
+    if(lastN!==N){lastN=N;face='F';tool='brush';zoom=false}
+    else if(active()&&!blanks(face)){face=order.find(f=>blanks(f))||face}
+    closePhoto();render();
+  }
+  function init(){
+    renderPalette();wireGrid();wirePhoto();
+    el('faceSize').onchange=e=>RubikWorkspace.selectSize(+e.target.value);
+    el('faceUndo').onclick=()=>{
+      const s=history.pop();if(!s||s.n!==N)return;
+      g=s.grid;face=s.face;bad=[];writing=true;
+      try{net();hl([])}finally{writing=false}
+      render();
+    };
+    el('faceFill').onclick=()=>{
+      const before=snap();let changed=false;
+      for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!g[face][r][c])changed=change(r,c,cur)||changed;
+      if(changed)publish(before);
+    };
+    el('faceLastColor').onclick=()=>{
+      const c=forcedColor();if(!c)return;const before=snap();
+      for(const f of order)for(const row of g[f])for(let i=0;i<row.length;i++)if(!row[i])row[i]=c;
+      publish(before,false);
+    };
+    el('faceNext').onclick=()=>{const next=firstIncomplete(face);if(next)selectFace(next)};
+    el('faceZoom').onclick=()=>{
+      zoom=!zoom;if(!zoom&&tool==='pan')tool='brush';render();el('faceViewport').scrollLeft=0;
+    };
+    document.querySelectorAll('[data-face-tool]').forEach(b=>b.onclick=()=>{
+      tool=b.dataset.faceTool;render();
+    });
+    window.addEventListener('rubik-net-render',syncExternal);
+    window.addEventListener('rubik-mode',()=>{if(active())syncExternal();else render()});
+    window.addEventListener('rubik-highlight',e=>{
+      if(writing||!active())return;
+      bad=e.detail.slice();if(bad.length){const f=FACES[Math.floor(bad[0]/(N*N))];if(f)face=f}
+      render();if(bad.length)el('faceEditor').scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    document.addEventListener('keydown',e=>{
+      if(!active()||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+      const i=Number(e.key)-1;if(i>=0&&i<colors.length){e.preventDefault();chooseColor(colors[i])}
+    });
+    syncExternal();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  return {selectFace};
+})();
+
+// Inspect the entered stickers in 3D before solving.
+const RubikReview=(()=>{
+  const colors=[...'WYROGB'],faces=['U','L','F','R','B','D'];
+  const pair=(a,b)=>[a,b].sort().join('');
+  function inspect(n,st){
+    const size=n*n,S=allS(n),counts=Object.fromEntries(colors.map(c=>[c,0]));
+    const missing={},bad=new Set(),issues=new Set(),pieces=new Map();
+    let empty=0;
+    for(const [i,c] of st.entries()){
+      if(colors.includes(c))counts[c]++;else empty++;
+      const p=S[i].p,k=p.join();
+      if(!pieces.has(k))pieces.set(k,[]);
+      pieces.get(k).push(i);
+    }
+    for(const [j,f] of [...FACES].entries())missing[f]=st.slice(j*size,(j+1)*size).filter(c=>!colors.includes(c)).length;
+    const mark=(ids,msg)=>{ids.forEach(i=>bad.add(i));issues.add(msg)};
+    for(const c of colors)if(counts[c]>size)issues.add('Màu '+NM[c]+' có '+counts[c]+' ô, nhiều hơn '+size+' ô.');
+    const centers={},opposites=new Set();
+    if(n%2===1){
+      const mid=Math.floor(n/2),at={};
+      for(const [j,f] of [...FACES].entries()){at[f]=j*size+mid*n+mid;centers[f]=st[at[f]]}
+      const used=new Map();
+      for(const f of faces)if(colors.includes(centers[f])){
+        const c=centers[f];if(!used.has(c))used.set(c,[]);used.get(c).push(at[f]);
+      }
+      for(const ids of used.values())if(ids.length>1)mark(ids,'Các ô tâm cần có sáu màu khác nhau.');
+      if(used.size===6)for(const [a,b] of [['U','D'],['L','R'],['F','B']])opposites.add(pair(centers[a],centers[b]));
+    }
+    const seenCorners=new Map(),seenEdges=new Map(),neighbors=new Map(colors.map(c=>[c,new Set()]));
+    let cornerCount=0;
+    for(const ids of pieces.values()){
+      const vals=ids.map(i=>st[i]);if(!vals.every(c=>colors.includes(c)))continue;
+      if(ids.length===3){
+        cornerCount++;
+        if(new Set(vals).size!==3||vals.some((c,i)=>vals.slice(i+1).some(d=>opposites.has(pair(c,d))))){
+          mark(ids,'Có góc chứa màu lặp hoặc hai màu đối diện.');continue;
+        }
+        for(const c of vals)for(const d of vals)if(c!==d)neighbors.get(c).add(d);
+        const k=vals.slice().sort().join('');
+        if(seenCorners.has(k))mark([...ids,...seenCorners.get(k)],'Có hai góc cùng bộ ba màu.');
+        else seenCorners.set(k,ids);
+      }else if(n===3&&ids.length===2){
+        if(vals[0]===vals[1]||opposites.has(pair(...vals))){
+          mark(ids,'Có cạnh chứa màu lặp hoặc hai màu đối diện.');continue;
+        }
+        const k=pair(...vals);
+        if(seenEdges.has(k))mark([...ids,...seenEdges.get(k)],'Có hai cạnh cùng cặp màu.');
+        else seenEdges.set(k,ids);
+      }
+    }
+    if(n%2===0&&cornerCount===8&&[...neighbors.values()].some(s=>s.size!==4))
+      issues.add('Các cặp màu ở góc chưa khớp một bộ màu Rubik.');
+    return {counts,missing,empty,bad:[...bad],issues:[...issues],over:colors.filter(c=>counts[c]>size)};
+  }
+  if(typeof document==='undefined')return {inspect};
+  const el=id=>document.getElementById(id);
+  const angles={U:[-90,0],L:[0,90],F:[0,0],R:[0,-90],B:[0,180],D:[90,0]};
+  let opened=false,selected='',rx=-22,ry=-32,zoom=1,stageDrag=null,cubeN=0,previousN=0,wasComplete=false;
+  let cells=[],planes={};
+  const active=()=>RubikWorkspace.mode()==='solve'&&!!g&&[...FACES].every(f=>Array.isArray(g[f]));
+  function buildCube(n){
+    if(cubeN===n)return;
+    const cube=el('reviewCube');cube.replaceChildren();cube.style.setProperty('--review-n',n);
+    cells=[];planes={};cubeN=n;
+    const rotations={U:'rotateX(90deg)',L:'rotateY(-90deg)',F:'rotateY(0deg)',
+      R:'rotateY(90deg)',B:'rotateY(180deg)',D:'rotateX(-90deg)'};
+    for(const f of FACES){
+      const side=document.createElement('div');side.className='review-side';side.dataset.reviewFace=f;
+      side.style.transform=rotations[f]+' translateZ(calc(var(--review-side) * .5))';
+      side.setAttribute('role','img');
+      const tiles=document.createElement('div');tiles.className='review-tiles';cells.push({f,tiles:[]});
+      const list=cells[cells.length-1].tiles;
+      for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+        const tile=document.createElement('i');tile.className='review-tile';tiles.append(tile);list.push(tile);
+      }
+      const label=document.createElement('span');label.className='review-plane-label';label.textContent=FN[f];
+      side.append(tiles,label);cube.append(side);planes[f]=side;
+    }
+  }
+  function view(){
+    el('reviewCube').style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg) scale('+zoom+')';
+    for(const f of FACES)planes[f]?.classList.toggle('selected',f===selected);
+    el('reviewFaces').querySelectorAll('button').forEach(b=>{
+      const on=b.dataset.reviewPick===selected;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+    });
+    el('reviewEdit').disabled=!selected;
+    el('reviewEdit').textContent=selected?'Sửa mặt '+FN[selected]:'Chọn mặt để sửa';
+  }
+  function pick(f){
+    if(!angles[f])return;
+    selected=f;[rx,ry]=angles[f];view();
+  }
+  function home(){
+    selected='';rx=-22;ry=-32;zoom=1;el('reviewZoom').value='100';view();
+  }
+  function renderFaces(result){
+    const box=el('reviewFaces');box.replaceChildren();
+    for(const f of faces){
+      const b=document.createElement('button');b.type='button';b.dataset.reviewPick=f;
+      const title=document.createElement('strong'),sub=document.createElement('small');
+      title.textContent=FN[f];sub.textContent=result.missing[f]?result.missing[f]+' ô trống':'Đủ màu';
+      const j=[...FACES].indexOf(f),flag=result.bad.some(i=>Math.floor(i/(N*N))===j);
+      if(flag){b.classList.add('review-warning');sub.textContent+=' · cần xem'}
+      else if(g[f].some(row=>row.some(c=>result.over.includes(c)))){
+        b.classList.add('review-candidate');sub.textContent+=' · có màu dư';
+      }
+      b.append(title,sub);b.onclick=()=>pick(f);box.append(b);
+    }
+  }
+  function render(){
+    if(!active())return;
+    const st=[...FACES].flatMap(f=>g[f].flat()),result=inspect(N,st);
+    buildCube(N);
+    const bad=new Set(result.bad);
+    for(const {f,tiles} of cells){
+      const j=[...FACES].indexOf(f),side=planes[f];
+      side.setAttribute('aria-label','Mặt '+FN[f]+', '+(N*N-result.missing[f])+'/'+(N*N)+' ô đã tô');
+      tiles.forEach((tile,k)=>{
+        const color=g[f][Math.floor(k/N)][k%N],i=j*N*N+k;
+        tile.style.background=color?CL[color]:'';
+        tile.classList.toggle('empty',!color);tile.classList.toggle('suspect',bad.has(i));
+        tile.classList.toggle('over-color',result.over.includes(color)&&!bad.has(i));
+      });
+    }
+    renderFaces(result);view();
+    const status=el('reviewStatus');status.className=result.issues.length?'review-alert':'';
+    status.textContent=result.issues.length?'Có điểm cần xem lại.':result.empty?
+      'Còn '+result.empty+' ô chưa tô.':'Chưa thấy lỗi rõ ở số màu và các góc, cạnh đã kiểm tra.';
+    const list=el('reviewIssues');list.replaceChildren();
+    for(const msg of result.issues){const li=document.createElement('li');li.textContent=msg;list.append(li)}
+    list.hidden=!result.issues.length;
+    const counts=el('reviewCounts');counts.replaceChildren();
+    for(const c of colors){
+      const row=document.createElement('div'),dot=document.createElement('i'),label=document.createElement('span');
+      dot.style.background=CL[c];label.textContent=NM[c]+' · '+result.counts[c]+'/'+(N*N);
+      row.classList.toggle('over-count',result.counts[c]>N*N);row.append(dot,label);counts.append(row);
+    }
+  }
+  function display(){
+    const visible=active();el('reviewToggle').hidden=!visible;
+    el('reviewBox').hidden=!visible||!opened;
+    el('reviewToggle').textContent=opened?'Ẩn xem màu 3D':'Xem màu 3D';
+    el('reviewToggle').setAttribute('aria-expanded',String(visible&&opened));
+    if(visible&&opened)render();
+  }
+  function scrollToReview(){requestAnimationFrame(()=>{if(active()&&opened)el('reviewBox').scrollIntoView({behavior:'smooth',block:'start'})})}
+  function sync(auto=true){
+    if(!active()){display();return}
+    if(previousN!==N){previousN=N;wasComplete=false;opened=false;selected='';rx=-22;ry=-32;zoom=1;el('reviewZoom').value='100'}
+    const complete=[...FACES].every(f=>g[f].every(row=>row.every(c=>colors.includes(c))));
+    const show=auto&&complete&&!wasComplete&&el('reviewAuto').checked;
+    wasComplete=complete;
+    if(show)opened=true;
+    display();if(show)scrollToReview();
+  }
+  function editFace(){
+    if(!selected||!active()||RubikWorkspace.locked())return;
+    if(N>=4){
+      RubikFaceEditor.selectFace(selected);el('faceEditor').scrollIntoView({behavior:'smooth',block:'start'});
+    }else{
+      const b=document.querySelector('#net [data-f="'+selected+'"]');
+      b?.closest('.fc')?.scrollIntoView({behavior:'smooth',block:'center'});b?.focus({preventScroll:true});
+    }
+  }
+  function init(){
+    el('reviewToggle').onclick=()=>{opened=!opened;display();if(opened)scrollToReview()};
+    el('reviewClose').onclick=()=>{opened=false;display();el('reviewToggle').focus({preventScroll:true})};
+    el('reviewHome').onclick=home;el('reviewEdit').onclick=editFace;
+    el('reviewZoom').oninput=e=>{zoom=Number(e.target.value)/100;view()};
+    const stage=el('reviewStage');
+    stage.onpointerdown=e=>{
+      if(e.button!==0)return;
+      stageDrag={id:e.pointerId,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,moved:false,
+        face:e.target.closest('[data-review-face]')?.dataset.reviewFace||''};
+      stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');
+    };
+    stage.onpointermove=e=>{
+      if(!stageDrag||stageDrag.id!==e.pointerId)return;
+      const d=stageDrag;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>5)d.moved=true;
+      if(d.moved){rx-=(e.clientY-d.py)*.55;ry+=(e.clientX-d.px)*.55;
+        d.px=e.clientX;d.py=e.clientY;selected='';view()}
+    };
+    stage.onpointerup=e=>{
+      if(!stageDrag||stageDrag.id!==e.pointerId)return;
+      const d=stageDrag;stageDrag=null;stage.classList.remove('dragging');if(!d.moved&&d.face)pick(d.face);
+    };
+    stage.onpointercancel=()=>{stageDrag=null;stage.classList.remove('dragging')};
+    stage.onkeydown=e=>{
+      const d={ArrowLeft:[0,-15],ArrowRight:[0,15],ArrowUp:[-15,0],ArrowDown:[15,0]}[e.key];
+      if(!d)return;e.preventDefault();rx+=d[0];ry+=d[1];selected='';view();
+    };
+    window.addEventListener('rubik-net-render',()=>sync());
+    window.addEventListener('rubik-color-change',()=>sync());
+    window.addEventListener('rubik-mode',()=>sync(false));
+    sync(false);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  return {inspect};
+})();
+
+
 if(typeof window!='undefined'){init();camInit();extraInit();loadHash()}
 </script></body></html>
