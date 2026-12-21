@@ -1,41 +1,127 @@
-# Giải Rubik 2x2 và 3x3
+# Rubik Studio — Giải, học và mô phỏng Rubik 3D
 
-Web giải Rubik 2x2 và 3x3 chạy ngay trên trình duyệt, không cần cài đặt. Toàn bộ nằm trong một file `index.html`.
+Web Rubik chạy thẳng trên trình duyệt, **không cần cài đặt**, toàn bộ nằm trong một file `index.html`.
+Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D, học công thức và luyện tập ngay trên điện thoại lẫn máy tính.
 
-Mã nguồn: https://github.com/3hbin/Cuberubikby3hbin
+**🔗 Demo trực tiếp:** https://3hbin.github.io/Cuberubikby3hbin/
 
-## Tính năng
+![Banner Rubik Studio](docs/banner.jpg)
 
-- **Giải cube:** tô màu 6 mặt bằng tay, bấm "Tạo cube xáo thử" để có cube ngẫu nhiên, hoặc quét màu bằng camera.
-- **Lời giải 3D:** cube xoay từng nước, có hướng dẫn bằng chữ cho từng nước.
-- **Điều khiển:** Nước tiếp, Lùi, Tự chạy, Về đầu, chọn tốc độ xoay.
-- **Đọc to:** đọc từng nước bằng tiếng Việt, hợp để vừa nghe vừa xoay cube thật.
-- **Chia sẻ:** bấm "Chép link chia sẻ cube này" để gửi cube đã giải cho bạn bè.
-- **Học Rubik:** hướng dẫn từng bước theo phương pháp từng lớp, có hình minh hoạ và nút "Xem 3D" chạy thử từng công thức. Có cả bài cho 2x2 và 3x3.
-- **Đồng hồ bấm giờ** và giao diện sáng/tối.
-- **Trên máy tính:** giao diện hai cột, cuộn chuột để phóng to, phím tắt (→ nước tiếp, ← lùi, Space tự chạy, Home về đầu).
+## Giao diện
 
-## Cách dùng
+| Máy tính | Điện thoại |
+| --- | --- |
+| ![Giao diện máy tính](docs/shot-desktop.png) | ![Giao diện điện thoại](docs/shot-mobile.png) |
 
-1. Mở file `index.html` bằng trình duyệt, hoặc mở trang đã đưa lên GitHub Pages.
-2. Chọn **Rubik 2x2** hoặc **Rubik 3x3**.
-3. Tô màu từng mặt, hoặc bấm **Quét màu bằng camera**.
-4. Bấm **Giải!**, rồi làm theo từng nước.
+---
 
-Quy ước mặt: **U** trên, **D** dưới, **F** trước, **R** phải, **L** trái, **B** sau. Chữ `'` là xoay ngược chiều kim đồng hồ, `2` là xoay nửa vòng.
+## 1. Tính năng chính
 
-## Chạy trên GitHub Pages
+### Tab “Giải Rubik”
+- Chọn kích thước **2×2, 3×3, 4×4 … 9×9**; bộ sinh lời giải chuẩn cho **2×2 và 3×3**.
+- Tô màu 6 mặt theo lưới phẳng, hoặc mở **trình sửa từng mặt** (phóng to, hoàn tác, tô ô trống, chọn ảnh/chụp từng mặt).
+- **Quét màu bằng camera**, hoặc chọn ảnh có sẵn trong máy.
+- Nút **“Tạo cube xáo thử”** để có khối ngẫu nhiên; **“Xoá hết”** để làm mới.
+- Nhập sẵn **chuỗi nước xoay** (ví dụ `R U R' U'`) rồi áp dụng.
+- Bấm **“Giải!”**:
+  - Mô hình 3D xoay từng nước, kèm hướng dẫn chữ cho từng bước.
+  - Điều khiển: **Lùi · Nước tiếp · Tự chạy · Về đầu**, chọn tốc độ xoay, thanh tua tới bước bất kỳ.
+  - **Đọc to từng nước bằng tiếng Việt** (nút bật/tắt “Đọc to”), kèm rung nhẹ trên điện thoại.
+  - Nút **“Chép link chia sẻ cube này”**: gửi đúng trạng thái khối cho bạn bè qua đường link.
+- Kiểm tra màu 3D (`Xem màu 3D`): xoay góc nhìn, phóng to, chọn mặt, cảnh báo ô thừa màu/góc sai; khối đủ màu sẽ tự mở xem.
+- Báo lỗi rõ ràng: ô sai được viền đỏ; góc bị vặn tại chỗ sẽ báo không giải được.
 
-1. Vào Settings → Pages.
-2. Ở mục Branch chọn `main` và thư mục `/ (root)`, rồi Save.
-3. Sau khoảng một phút sẽ có link dạng `https://<tên>.github.io/Cuberubikby3hbin/`.
+### Tab “Xoay 3D”
+- Tự do xoay khối: chọn **mặt (U/R/F/D/L/B)** và **lớp xoay**, chiều thuận/ngược/nửa vòng.
+- Nhập chuỗi nước xoay tùy ý; hỗ trợ cả các **hình khối (shape)** và chế độ nhập màu để tìm lời giải.
+- Kéo để xoay góc nhìn, cuộn chuột (máy tính) để phóng to.
 
-## Lưu ý
+### Tab “Học Rubik”
+- Bài học cho **2×2 và 3×3** theo phương pháp **từng lớp (layer-by-layer)**.
+- Hình minh hoạ từng bước, danh sách công thức, nút **“Xem 3D”** chạy thử từng công thức.
 
-- **Camera** chỉ mở trực tiếp khi trang chạy HTTPS. Trên HTTP, nút quét vẫn dùng được bằng cách chọn ảnh có sẵn trong máy.
-- Cube nhập sai (ví dụ có góc mang 2 ô cùng màu) sẽ bị báo lỗi và các ô của góc đó được viền đỏ.
-- Cube có góc bị vặn tại chỗ không giải được bằng các nước xoay thông thường. Web sẽ báo không giải được.
+### Tab “Luyện tập”
+- **Xáo khối** và **gợi ý nước tiếp theo**.
+- **Đua bấm giờ**: bắt đầu/dừng/xáo mới, thanh so sánh với thành tích.
+- **Ghi lại thao tác** rồi phát lại, tạm dừng, bước từng nước, tua vị trí.
+- Tìm nước tiếp theo, tập theo bài hướng dẫn, **câu hỏi trắc nghiệm**, và bảng **thống kê** kết quả.
 
-## Công nghệ
+### Tiện ích chung
+- **Đồng hồ bấm giờ** lưu 50 lần gần nhất; thống kê kết quả tập luyện (lưu trên máy bằng localStorage).
+- Giao diện **sáng/tối**, đổi **bề mặt khối** (Bóng / Mờ / Viền rõ) và **bảng màu** (Cổ điển / Pastel / Tương phản).
+- Bật/tắt **âm thanh khi xoay**; phím tắt: `→` nước tiếp, `←` lùi, `Space` tự chạy, `Home` về đầu.
+- Responsive: một cột trên điện thoại, hai cột trên màn hình rộng.
 
-HTML, CSS và JavaScript thuần. Thư viện giải 3x3 là [cubejs](https://github.com/ldez/cubejs), bundle sẵn trong file. Phông chữ lấy từ Google Fonts.
+---
+
+## 2. Yêu cầu sử dụng
+
+- Trình duyệt hiện đại: Chrome, Edge, Firefox, Safari (bản mới).
+- Không cần server, không cần cài thư viện.
+- **Camera chỉ mở trực tiếp khi trang chạy HTTPS.** Trên HTTP, nút quét vẫn dùng được bằng cách chọn ảnh có sẵn trong máy.
+
+## 3. Cách dùng nhanh
+
+1. Mở file `index.html` bằng trình duyệt, hoặc mở link demo ở trên.
+2. Chọn tab **Giải Rubik**, chọn kích thước khối.
+3. Tô màu từng mặt (hoặc bấm **Tạo cube xáo thử**, hoặc quét bằng camera).
+4. Bấm **Giải!** và làm theo từng nước hiển thị trên mô hình 3D.
+5. Muốn học: sang tab **Học Rubik**; muốn rèn tay: tab **Luyện tập**.
+
+## 4. Quy ước ký hiệu các nước xoay
+
+| Mặt | Ký hiệu |
+| --- | --- |
+| Trên (Up) | `U` |
+| Dưới (Down) | `D` |
+| Trước (Front) | `F` |
+| Phải (Right) | `R` |
+| Trái (Left) | `L` |
+| Sau (Back) | `B` |
+
+- Ký hiệu không dấu: xoay **thuận chiều kim đồng hồ** 90°.
+- `'` (ví dụ `R'`): xoay **ngược chiều kim đồng hồ** 90°.
+- `2` (ví dụ `R2`): xoay **nửa vòng** 180°.
+
+## 5. Cấu trúc mã nguồn
+
+- `index.html`: toàn bộ HTML + CSS + JavaScript trong một file duy nhất (vanilla JS, không framework).
+- Thư viện giải khối 3×3 **cubejs** được bundle sẵn trong file.
+- Phông chữ **Be Vietnam Pro** tải từ Google Fonts; có fallback hệ thống nếu offline.
+- `docs/`: banner và ảnh chụp giao diện dùng trong README.
+- `README.md`: tài liệu này.
+
+## 6. Chạy trên GitHub Pages
+
+1. Đưa file lên repository, giữ `index.html` ở thư mục gốc.
+2. Vào **Settings → Pages**.
+3. Mục **Branch** chọn `main` và thư mục `/ (root)`, rồi **Save**.
+4. Sau khoảng 1 phút truy cập được dạng: `https://<tên-tài-khoản>.github.io/<tên-repo>/`
+   - Bản hiện tại: https://3hbin.github.io/Cuberubikby3hbin/
+
+Chạy offline: chỉ cần mở thẳng `index.html` bằng trình duyệt (một số tính năng camera/chia sẻ link có thể hạn chế khi dùng `file://`).
+
+## 7. Lưu ý kỹ thuật
+
+- Khối nhập sai (ví dụ một góc có 2 ô cùng màu) sẽ bị báo lỗi và viền đỏ ô tương ứng.
+- Khối có góc bị **vặn tại chỗ** (twisted corner) không thể giải bằng các nước xoay thông thường; web sẽ báo không giải được.
+- Dữ liệu hẹn giờ, thống kê và tuỳ chỉnh giao diện được lưu cục bộ bằng `localStorage` trên trình duyệt đang dùng.
+- Trang tĩnh không thể khoá tuyệt đối mã nguồn phía client; các thao tác chặn copy nhanh chỉ mang tính hỗ trợ.
+
+## 8. Tuỳ chỉnh nhanh
+
+- **Màu chủ đề / giao diện sáng-tối:** khu vực cài đặt ở cuối tab Giải Rubik.
+- **Bề mặt và bảng màu khối:** mục tuỳ chỉnh trong tab Luyện tập.
+- **Giọng đọc và tốc độ:** nút “Đọc to” và ô chọn tốc độ xoay.
+
+## 9. Công nghệ
+
+HTML, CSS, JavaScript thuần · cubejs (bundle sẵn) · Google Fonts · localStorage · Web Speech API (đọc tiếng Việt) · MediaDevices (camera).
+
+---
+
+© 2026 Rubik Studio · Bản quyền thuộc về 3hbin — cấm sao chép làm trang giả.
+
+Liên hệ: vn797077@gmail.com · vn812013@gmail.com
+
+> (Note: Contains AI-generated content from Doubao.)
