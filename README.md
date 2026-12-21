@@ -130,5 +130,3 @@ HTML, CSS, JavaScript thuần · cubejs (bundle sẵn) · Google Fonts · localS
 Liên hệ: vn797077@gmail.com · vn812013@gmail.com
 
 Discord cộng đồng: https://discord.gg/ANn67Mqff
-
-> (Note: Contains AI-generated content from Doubao.)
