@@ -5,22 +5,20 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
 
 **🔗 Demo trực tiếp:** https://3hbin.github.io/Cuberubikby3hbin/
 
-<img width="1950" height="1024" alt="1797844204076" src="https://github.com/user-attachments/assets/423ee4bf-8434-47a0-b50b-5dd6ccc6ecab" />
+<img src="https://github.com/user-attachments/assets/423ee4bf-8434-47a0-b50b-5dd6ccc6ecab" alt="Rubik Studio — banner giới thiệu" width="900">
 
 ## Giao diện
 
 | Máy tính | Điện thoại |
 | --- | --- |
-
-<img width="1000" height="1185" alt="1797844207528" src="https://github.com/user-attachments/assets/5a742ab2-1102-42e6-89d6-db6b520e07ce" />
-<img width="390" height="1562" alt="1797844209959" src="https://github.com/user-attachments/assets/a624677a-f323-4ea8-817c-fb840f610ef3" />
+| <img src="https://github.com/user-attachments/assets/5a742ab2-1102-42e6-89d6-db6b520e07ce" alt="Giao diện trên máy tính" width="360"> | <img src="https://github.com/user-attachments/assets/a624677a-f323-4ea8-817c-fb840f610ef3" alt="Giao diện trên điện thoại" width="170"> |
 
 ---
 
 ## 1. Tính năng chính
 
 ### Tab “Giải Rubik”
-- Chọn kích thước **2×2, 3×3, 4×4 … 9×9**; bộ sinh lời giải chuẩn cho **2×2 và 3×3**.
+- Chọn kích thước **2×2, 3×3, 4×4 … 9×9**; bộ sinh lời giải chuẩn cho **2×2 và 3×3**, các kích thước lớn dùng để tô màu, xoay và luyện tập.
 - Tô màu 6 mặt theo lưới phẳng, hoặc mở **trình sửa từng mặt** (phóng to, hoàn tác, tô ô trống, chọn ảnh/chụp từng mặt).
 - **Quét màu bằng camera**, hoặc chọn ảnh có sẵn trong máy.
 - Nút **“Tạo cube xáo thử”** để có khối ngẫu nhiên; **“Xoá hết”** để làm mới.
@@ -30,7 +28,7 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
   - Điều khiển: **Lùi · Nước tiếp · Tự chạy · Về đầu**, chọn tốc độ xoay, thanh tua tới bước bất kỳ.
   - **Đọc to từng nước bằng tiếng Việt** (nút bật/tắt “Đọc to”), kèm rung nhẹ trên điện thoại.
   - Nút **“Chép link chia sẻ cube này”**: gửi đúng trạng thái khối cho bạn bè qua đường link.
-- Kiểm tra màu 3D (`Xem màu 3D`): xoay góc nhìn, phóng to, chọn mặt, cảnh báo ô thừa màu/góc sai; khối đủ màu sẽ tự mở xem.
+- Kiểm tra màu 3D (**Xem màu 3D**): xoay góc nhìn, phóng to, chọn mặt, cảnh báo ô thừa màu/góc sai; khối đủ màu sẽ tự mở xem.
 - Báo lỗi rõ ràng: ô sai được viền đỏ; góc bị vặn tại chỗ sẽ báo không giải được.
 
 ### Tab “Xoay 3D”
@@ -52,6 +50,7 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
 - **Đồng hồ bấm giờ** lưu 50 lần gần nhất; thống kê kết quả tập luyện (lưu trên máy bằng localStorage).
 - Giao diện **sáng/tối**, đổi **bề mặt khối** (Bóng / Mờ / Viền rõ) và **bảng màu** (Cổ điển / Pastel / Tương phản).
 - Bật/tắt **âm thanh khi xoay**; phím tắt: `→` nước tiếp, `←` lùi, `Space` tự chạy, `Home` về đầu.
+- Favicon khối Rubik trên tab trình duyệt; hiệu ứng chuyển động nhẹ, tự tắt với trình duyệt bật giảm chuyển động.
 - Responsive: một cột trên điện thoại, hai cột trên màn hình rộng.
 
 ---
@@ -90,7 +89,7 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
 - `index.html`: toàn bộ HTML + CSS + JavaScript trong một file duy nhất (vanilla JS, không framework).
 - Thư viện giải khối 3×3 **cubejs** được bundle sẵn trong file.
 - Phông chữ **Be Vietnam Pro** tải từ Google Fonts; có fallback hệ thống nếu offline.
-- `docs/`: banner và ảnh chụp giao diện dùng trong README.
+- Hình minh hoạ trong README được lưu dưới dạng GitHub Assets (user-attachments).
 - `README.md`: tài liệu này.
 
 ## 6. Chạy trên GitHub Pages
@@ -108,7 +107,7 @@ Chạy offline: chỉ cần mở thẳng `index.html` bằng trình duyệt (m�
 - Khối nhập sai (ví dụ một góc có 2 ô cùng màu) sẽ bị báo lỗi và viền đỏ ô tương ứng.
 - Khối có góc bị **vặn tại chỗ** (twisted corner) không thể giải bằng các nước xoay thông thường; web sẽ báo không giải được.
 - Dữ liệu hẹn giờ, thống kê và tuỳ chỉnh giao diện được lưu cục bộ bằng `localStorage` trên trình duyệt đang dùng.
-- Trang tĩnh không thể khoá tuyệt đối mã nguồn phía client; các thao tác chặn copy nhanh chỉ mang tính hỗ trợ.
+- Trang tĩnh không thể khoá tuyệt đối mã nguồn phía client; các thao tác chặn sao chép nhanh chỉ mang tính hỗ trợ.
 
 ## 8. Tuỳ chỉnh nhanh
 
