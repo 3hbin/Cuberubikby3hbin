@@ -5,13 +5,15 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
 
 **🔗 Demo trực tiếp:** https://3hbin.github.io/Cuberubikby3hbin/
 
-![Banner Rubik Studio](docs/banner.jpg)
+<img width="1950" height="1024" alt="1797844204076" src="https://github.com/user-attachments/assets/423ee4bf-8434-47a0-b50b-5dd6ccc6ecab" />
 
 ## Giao diện
 
 | Máy tính | Điện thoại |
 | --- | --- |
-| ![Giao diện máy tính](docs/shot-desktop.png) | ![Giao diện điện thoại](docs/shot-mobile.png) |
+
+<img width="1000" height="1185" alt="1797844207528" src="https://github.com/user-attachments/assets/5a742ab2-1102-42e6-89d6-db6b520e07ce" />
+<img width="390" height="1562" alt="1797844209959" src="https://github.com/user-attachments/assets/a624677a-f323-4ea8-817c-fb840f610ef3" />
 
 ---
 
@@ -123,5 +125,3 @@ HTML, CSS, JavaScript thuần · cubejs (bundle sẵn) · Google Fonts · localS
 © 2026 Rubik Studio · Bản quyền thuộc về 3hbin — cấm sao chép làm trang giả.
 
 Liên hệ: vn797077@gmail.com · vn812013@gmail.com
-
-> (Note: Contains AI-generated content from Doubao.)
