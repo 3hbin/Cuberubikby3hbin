@@ -23,7 +23,7 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
 - **Quét màu bằng camera**, hoặc chọn ảnh có sẵn trong máy.
 - Nút **“Tạo cube xáo thử”** để có khối ngẫu nhiên; **“Xoá hết”** để làm mới.
 - Nhập sẵn **chuỗi nước xoay** (ví dụ `R U R' U'`) rồi áp dụng.
-- Bấm **“Giải!”**:
+- Bấm **“Giải!”**: hiệu ứng **loading xoay** (màn hình làm mờ) trong lúc kiểm tra màu và tính lời giải, tự tắt khi xong.
   - Mô hình 3D xoay từng nước, kèm hướng dẫn chữ cho từng bước.
   - Điều khiển: **Lùi · Nước tiếp · Tự chạy · Về đầu**, chọn tốc độ xoay, thanh tua tới bước bất kỳ.
   - **Đọc to từng nước bằng tiếng Việt** (nút bật/tắt “Đọc to”), kèm rung nhẹ trên điện thoại.
@@ -37,8 +37,12 @@ Hỗ trợ tô màu khối, nhận lời giải từng bước kèm mô hình 3D
 - Kéo để xoay góc nhìn, cuộn chuột (máy tính) để phóng to.
 
 ### Tab “Học Rubik”
+- Lộ trình 4 bước trực quan ở đầu tab; mỗi bước có ô **🎯 Mục tiêu**, ô **💡 Mẹo** và hình minh hoạ.
 - Bài học cho **2×2 và 3×3** theo phương pháp **từng lớp (layer-by-layer)**.
 - Hình minh hoạ từng bước, danh sách công thức, nút **“Xem 3D”** chạy thử từng công thức.
+- Cuối mỗi khoá có **bảng tổng hợp công thức** (3×3: 7 công thức; 2×2: 3 động tác) để ôn dần.
+- Bài học **4×4 → 9×9** theo phương pháp **khử về 3×3**: nhận diện mảnh → ghép tâm → ghép cạnh → giải như 3×3; kèm thống kê số mảnh, mức độ khó và mẹo lỗi chẵn lẻ.
+- Hướng dẫn có hình cho **Pyraminx, Megaminx, Skewb**, kèm nút mở mô phỏng 3D để xoay thử.
 
 ### Tab “Luyện tập”
 - **Xáo khối** và **gợi ý nước tiếp theo**.
@@ -124,3 +128,7 @@ HTML, CSS, JavaScript thuần · cubejs (bundle sẵn) · Google Fonts · localS
 © 2026 Rubik Studio · Bản quyền thuộc về 3hbin — cấm sao chép làm trang giả.
 
 Liên hệ: vn797077@gmail.com · vn812013@gmail.com
+
+Discord cộng đồng: https://discord.gg/ANn67Mqff
+
+> (Note: Contains AI-generated content from Doubao.)
