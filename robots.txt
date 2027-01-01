@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Tài liệu hướng dẫn cho công cụ đọc web: /llms.txt

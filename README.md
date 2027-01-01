@@ -121,7 +121,7 @@ Chạy offline: chỉ cần mở thẳng `index.html` bằng trình duyệt (m�
 
 ## 9. Công nghệ
 
-HTML, CSS, JavaScript thuần · cubejs (bundle sẵn) · Google Fonts · localStorage · Web Speech API (đọc tiếng Việt) · MediaDevices (camera).
+HTML, CSS, JavaScript thuần · cubejs (bundle sẵn trong file) · localStorage · Web Speech API (đọc tiếng Việt) · MediaDevices (camera) · `llms.txt` tóm tắt nội dung cho công cụ đọc web. Toàn bộ không phụ thuộc tài khoản dịch vụ bên ngoài.
 
 ---
 

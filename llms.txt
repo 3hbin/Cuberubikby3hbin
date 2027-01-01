@@ -1,0 +1,20 @@
+# Rubik Studio
+
+> Web Rubik tiếng Việt chạy thẳng trên trình duyệt, không cần cài đặt: giải khối 2×2 và 3×3 từng bước kèm mô hình 3D, học công thức theo phương pháp từng lớp, tập xoay và luyện trên điện thoại lẫn máy tính.
+
+## Trang chính
+
+- [Trang web Rubik Studio](https://3hbin.github.io/Cuberubikby3hbin/): tab Giải Rubik, Xoay 3D, Học Rubik, Luyện tập.
+- [README mã nguồn](https://github.com/3hbin/Cuberubikby3hbin/blob/main/README.md): danh sách tính năng, quy ước ký hiệu nước xoay, cách triển khai trên GitHub Pages.
+
+## Nội dung hướng dẫn
+
+- Ký hiệu xoay: `U` trên, `D` dưới, `F` trước, `B` sau, `L` trái, `R` phải; dấu `'` xoay ngược chiều kim đồng hồ; `2` xoay nửa vòng 180°.
+- Phương pháp 3×3: dấu cộng trắng → góc trắng → cạnh lớp giữa → dấu cộng vàng → cạnh vàng đúng chỗ → góc vàng đúng chỗ → xoay hướng góc.
+- Khối lớn 4×4 đến 9×9: ghép tâm → ghép dải cạnh → khử về Rubik 3×3.
+- Hình đặc thù: Pyraminx, Megaminx, Skewb có bài học hình và nút mô phỏng 3D.
+
+## Liên hệ
+
+- Cộng đồng Discord: https://discord.gg/ANn67Mqff
+- Email: vn797077@gmail.com · vn812013@gmail.com
